@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>長闊有限公司｜專業建築塗料與空間美學規劃</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-warm: #F5F2EB;
+            --card-surface: #FAF8F5;
+            --text-dark: #1A1918;
+            --text-mid: #57534E;
+            --border-subtle: #E2DDD2;
+            --brand-terracotta: #B85D38;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--bg-warm);
+            color: var(--text-dark);
+            font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* 頂部導覽列 */
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(245, 242, 235, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .brand-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--text-dark);
+            color: #FAF8F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+        }
+
+        .nav-pills {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-mid);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-pill:hover {
+            background: rgba(26, 25, 24, 0.06);
+            color: var(--text-dark);
+        }
+
+        .nav-pill.active {
+            background: var(--text-dark);
+            color: #FAF8F5;
+        }
+
+        /* 主容器 */
+        .main-wrapper {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 20px 20px 44px;
+        }
+
+        /* 視圖切換控制 */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        .subpage-container {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .subpage-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 首頁主視覺與六大卡片 */
+        .hero-box {
+            background: var(--card-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 28px 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 24px rgba(26, 25, 24, 0.04);
+        }
+
+        .hero-kicker {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            color: var(--brand-terracotta);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-size: clamp(24px, 3.2vw, 34px);
+            font-weight: 900;
+            line-height: 1.25;
+            margin: 0 0 10px;
+            color: var(--text-dark);
+        }
+
+        .hero-desc {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-mid);
+            max-width: 760px;
+            margin: 0;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .service-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .service-card {
+            background: var(--card-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            border-color: #C8BFA8;
+            box-shadow: 0 10px 24px rgba(26, 25, 24, 0.07);
+        }
+
+        .service-card-tag {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--brand-terracotta);
+            margin-bottom: 6px;
+        }
+
+        .service-card-title {
+            font-size: 18px;
+            font-weight: 900;
+            margin: 0 0 8px;
+            color: var(--text-dark);
+        }
+
+        .service-card-text {
+            font-size: 13px;
+            line-height: 1.65;
+            color: var(--text-mid);
+            margin: 0 0 16px;
+        }
+
+        .service-card-link {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* 首頁六大卡片視覺色票橫幅 */
+        .card-visual-banner {
+            position: relative;
+            height: 152px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid rgba(26, 25, 24, 0.08);
+        }
+
+        .card-visual-chip {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #232220;
+            color: #FAF8F5;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+        }
+
+        .card-visual-chip--light {
+            background: #FAF8F5;
+            color: #1A1918;
+        }
+
+        .banner-art {
+            background: linear-gradient(135deg, #D5C7B2 0%, #BFA98E 100%);
+        }
+
+        .banner-exterior {
+            background: linear-gradient(135deg, #9C968E 0%, #7D776F 100%);
+        }
+
+        .banner-insulation {
+            background: linear-gradient(135deg, #E8C77B 0%, #C89B46 100%);
+        }
+
+        .banner-fb {
+            background: linear-gradient(135deg, #1E4D8C 0%, #143563 100%);
+        }
+
+        .banner-faq {
+            background: linear-gradient(135deg, #B8C4AE 0%, #96A68B 100%);
+        }
+
+        .banner-contact {
+            background: linear-gradient(135deg, #D8B493 0%, #B88B65 100%);
+        }
+
+        .banner-emoji {
+            font-size: 72px;
+            line-height: 1;
+            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.14));
+        }
+
+        /* 立體塗料六大專頁項目上方圖框樣式（預留範例圖片槽位） */
+        .series-photo-frame {
+            position: relative;
+            width: 100%;
+            height: 108px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(26, 25, 24, 0.08);
+        }
+
+        .series-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .series-photo-chip {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #232220;
+            color: #FAF8F5;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+            z-index: 2;
+        }
+
+        .series-photo-placeholder {
+            font-size: 11px;
+            font-weight: 700;
+            color: rgba(26, 25, 24, 0.58);
+            letter-spacing: 0.04em;
+            z-index: 1;
+        }
+
+        /* 子頁面通用樣式 */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--card-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-dark);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            margin-bottom: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: #EDE8DC;
+        }
+
+        .subpage-card {
+            background: var(--card-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 6px 24px rgba(26, 25, 24, 0.04);
+        }
+
+        .subpage-header {
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .subpage-tag {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: var(--brand-terracotta);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .subpage-title {
+            font-size: clamp(22px, 2.8vw, 28px);
+            font-weight: 900;
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        /* 室內藝術塗料：三欄等高對齊 */
+        .art-three-col {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 900px) {
+            .art-three-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .art-col-card {
+            background: #F5F2EB;
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .art-col-body {
+            flex: 1;
+        }
+
+        .art-col-actions {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .action-btn-dark {
+            width: 100%;
+            background: var(--text-dark);
+            color: #FAF8F5;
+            border: 1px solid var(--text-dark);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        .action-btn-dark:hover {
+            opacity: 0.9;
+        }
+
+        .action-btn-outline {
+            width: 100%;
+            background: #FAF8F5;
+            color: var(--text-dark);
+            border: 1px solid #C8BFA8;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.2s ease;
+        }
+
+        .action-btn-outline:hover {
+            background: #EDE8DC;
+        }
+
+        /* 三欄資訊格與工序列表 */
+        .three-col-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        @media (max-width: 850px) {
+            .three-col-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-box {
+            background: #F5F2EB;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .step-list {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .step-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 540px) {
+            .step-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .step-item {
+            background: #F5F2EB;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        /* 彈窗 Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 25, 24, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-panel {
+            background: var(--card-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            width: 100%;
+            max-width: 720px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .modal-close {
+            background: #EDE8DC;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .footer-bar {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-mid);
+            padding: 20px 16px 28px;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 28px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導覽列 -->
+    <header class="top-header">
+        <a href="#home" class="brand-logo" onclick="event.preventDefault(); switchView('home');">
+            <div class="brand-badge">長</div>
+            <div>
+                <div style="font-size:15px; font-weight:900; line-height:1.1;">長闊有限公司</div>
+                <div style="font-size:11px; color:var(--text-mid); font-weight:600;">CHANG KUO COATINGS &amp; DESIGN</div>
+            </div>
+        </a>
+
+        <nav class="nav-pills" aria-label="主導覽選單">
+            <button type="button" class="nav-pill active" data-nav="home" onclick="switchView('home')">首頁總覽</button>
+            <button type="button" class="nav-pill" data-nav="art" onclick="switchView('art')">室內藝術</button>
+            <button type="button" class="nav-pill" data-nav="exterior" onclick="switchView('exterior')">外牆塗料</button>
+            <button type="button" class="nav-pill" data-nav="insulation" onclick="switchView('insulation')">隔熱塗料</button>
+            <button type="button" class="nav-pill" data-nav="faq" onclick="switchView('faq')">常見問題</button>
+            <button type="button" class="nav-pill" data-nav="contact" onclick="switchView('contact')">聯絡資訊</button>
+        </nav>
+    </header>
+
+    <main class="main-wrapper">
+
+        <!-- 1. 首頁視圖 -->
+        <section id="view-home" class="view-section active">
+            <div class="hero-box">
+                <div class="hero-kicker">ARCHITECTURAL COATINGS &amp; SURFACE CRAFT</div>
+                <h1 class="hero-title">長闊有限公司・室內藝術塗料、外牆耐候塗裝與屋頂隔熱防水</h1>
+                <p class="hero-desc">
+                    專注於質感空間營造與建築立面保護，提供司曼特、SPIVER 義大利藝術塗料、桑德岩、浮雕紋理、後製清水模、環保石皮，以及外牆拉皮與隔熱防水工程諮詢。
+                </p>
+            </div>
+
+            <div class="service-grid">
+                <article class="service-card" onclick="switchView('art')">
+                    <div>
+                        <div class="card-visual-banner banner-art">
+                            <span class="card-visual-chip" style="z-index:2;">01 空間美學</span>
+                            <img src="./HomeArt_2.jpg" alt="01 空間美學 - 室內藝術" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none';">
+                        </div>
+                        <h2 class="service-card-title">室內藝術</h2>
+                        <p class="service-card-text">司曼特、SPIVER 義大利塗料與桑德岩、浮雕紋理等立體塗料。</p>
+                    </div>
+                    <span class="service-card-link">進入專區 →</span>
+                </article>
+
+                <article class="service-card" onclick="openModal('modal-3d-series')">
+                    <div>
+                        <div class="card-visual-banner banner-exterior">
+                            <span class="card-visual-chip">02 耐候翻新</span>
+                        </div>
+                        <h2 class="service-card-title">外牆塗料</h2>
+                        <p class="service-card-text">老屋磁磚免敲除拉皮、高彈性抗裂防水與建築立面耐候塗裝。</p>
+                    </div>
+                    <span class="service-card-link">查看工法 →</span>
+                </article>
+
+                <article class="service-card" onclick="openModal('modal-insulation-series')">
+                    <div>
+                        <div class="card-visual-banner banner-insulation">
+                            <span class="card-visual-chip">03 節能降溫</span>
+                            <span class="banner-emoji" aria-hidden="true">☀️</span>
+                        </div>
+                        <h2 class="service-card-title">隔熱塗料</h2>
+                        <p class="service-card-text">頂樓露台、鐵皮浪板與西曬外牆高反射隔熱防水工程。</p>
+                    </div>
+                    <span class="service-card-link">了解效益 →</span>
+                </article>
+
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="service-card" style="text-decoration:none;">
+                    <div>
+                        <div class="card-visual-banner banner-fb">
+                            <span class="card-visual-chip card-visual-chip--light">04 最新實績 ↗</span>
+                            <div style="width:60px; height:60px; background:transparent; display:flex; align-items:center; justify-content:center;">
+                                <svg width="60" height="60" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                                    <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73Z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h2 class="service-card-title">FB 粉絲專頁</h2>
+                        <p class="service-card-text">追蹤長闊有限公司最新工程紀錄、施工工法與完工照片分享。</p>
+                    </div>
+                    <span class="service-card-link">前往粉絲專頁 ↗</span>
+                </a>
+
+                <article class="service-card" onclick="switchView('faq')">
+                    <div>
+                        <div class="card-visual-banner banner-faq">
+                            <span class="card-visual-chip">05 實務問答</span>
+                            <span class="banner-emoji" aria-hidden="true">❓</span>
+                        </div>
+                        <h2 class="service-card-title">常見問題</h2>
+                        <p class="service-card-text">底漆重要性、壁癌白華成因與藝術塗料清潔保養說明。</p>
+                    </div>
+                    <span class="service-card-link">查看解答 →</span>
+                </article>
+
+                <article class="service-card" onclick="switchView('contact')">
+                    <div>
+                        <div class="card-visual-banner banner-contact">
+                            <span class="card-visual-chip">06 預約諮詢</span>
+                            <span class="banner-emoji" aria-hidden="true">📞</span>
+                        </div>
+                        <h2 class="service-card-title">聯絡資訊</h2>
+                        <p class="service-card-text">電話洽詢、LINE 官方諮詢與預約看色卡及現場評估。</p>
+                    </div>
+                    <span class="service-card-link">聯繫我們 →</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2. 室內藝術塗料（三欄並列：司曼特 / SPIVER / 立體塗料） -->
+        <section id="view-art" class="view-section">
+            <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+            <div class="subpage-card">
+                <div class="subpage-header">
+                    <div class="subpage-tag">INTERIOR ART COATINGS</div>
+                    <h2 class="subpage-title">室內藝術塗料系列</h2>
+                    <p style="font-size:13.5px; color:var(--text-mid); margin-top:6px;">
+                        精選國內外經典藝術塗料品牌與立體礦物肌理系統，滿足住宅、商空與公共空間的質感需求。
+                    </p>
+                </div>
+
+                <div class="art-three-col">
+                    <!-- 第一欄：司曼特藝術塗料 -->
+                    <div class="art-col-card">
+                        <div class="art-col-body">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SERIES 01</div>
+                            <h3 style="font-size:18px; font-weight:900; margin:0 0 8px;">司曼特藝術塗料</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.65; margin:0;">
+                                細膩柔霧的雲彩層次與自然批抹紋理，低調內斂且富有手作溫度，廣泛應用於住宅客廳、臥室與商空主牆。
+                            </p>
+                        </div>
+                        <div class="art-col-actions">
+                            <button type="button" class="action-btn-dark" onclick="openModal('modal-simante')">
+                                司曼特案例參考
+                            </button>
+                            <a href="https://drive.google.com/drive/folders/19Wj7UOCTkfoVmfTHOUM0DVF2uPWxauhg?usp=drive_link" target="_blank" rel="noopener noreferrer" class="action-btn-outline">
+                                開啟司曼特色卡目錄 ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 第二欄：SPIVER 義大利藝術塗料 -->
+                    <div class="art-col-card">
+                        <div class="art-col-body">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SERIES 02</div>
+                            <h3 style="font-size:18px; font-weight:900; margin:0 0 8px;">SPIVER 義大利藝術塗料</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.65; margin:0;">
+                                義大利原裝進口環保藝術塗料，融合金屬光澤、絲絨質感與礦物結晶變化，呈現歐式精品級牆面視覺層次。
+                            </p>
+                        </div>
+                        <div class="art-col-actions">
+                            <a href="https://drive.google.com/drive/folders/1UvmYBPKZeGgyMd22tIURPYowWd6tCSGQ?usp=drive_link" target="_blank" rel="noopener noreferrer" class="action-btn-dark">
+                                開啟SPIVER色卡說明 ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 第三欄：立體塗料 -->
+                    <div class="art-col-card">
+                        <div class="art-col-body">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SERIES 03</div>
+                            <h3 style="font-size:18px; font-weight:900; margin:0 0 8px;">立體塗料</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.65; margin:0;">
+                                包含桑德岩、天然仿石、多彩花崗、浮雕紋理、後製清水模與環保石皮六大工藝系列，打造深邃立體的礦石與建築肌理。
+                            </p>
+                        </div>
+                        <div class="art-col-actions">
+                            <button type="button" class="action-btn-dark" onclick="openModal('modal-3d-series')">
+                                瀏覽立體塗料系列
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 立體塗料子頁區塊（桑德岩、天然仿石、多彩花崗、浮雕紋理、後製清水模、環保石皮） -->
+        <section id="view-3d-collection">
+            <!-- 立體塗料子頁：桑德岩（商品經典格式） -->
+            <div id="view-sandstone" class="subpage-container">
+                <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+                <div class="subpage-card">
+                    <div class="subpage-header">
+                        <div class="subpage-tag">3D TEXTURE · SANDSTONE</div>
+                        <h2 class="subpage-title" style="margin-bottom:6px;">桑德岩 / 陶砂骨立體塗料</h2>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.65;">
+                            融合天然礦砂與陶砂顆粒肌理，呈現溫潤沉穩的砂岩觸感與自然光影變化，適合電視牆、玄關、走道與商業空間。
+                        </p>
+                    </div>
+
+                    <!-- 商品經典格式：三欄商品規格與案例 -->
+                    <div class="three-col-grid" style="margin-bottom:24px;">
+                        <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                            <div>
+                                <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SPEC 01</div>
+                                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">細砂 / 細緻砂岩</h3>
+                                <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">顆粒細緻均勻，手感柔和，適合臥室、書房與現代簡約空間牆面。</p>
+                            </div>
+                        </div>
+                        <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                            <div>
+                                <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SPEC 02</div>
+                                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">中砂 / 陶砂骨</h3>
+                                <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">立體砂粒層次分明，兼具自然粗獷與溫潤質感，為客廳主牆熱門選擇。</p>
+                            </div>
+                            <div style="margin-top:16px;">
+                                <a href="https://www.facebook.com/share/p/1HzzrC1GP1/" target="_blank" rel="noopener noreferrer" class="action-btn-dark">
+                                    臥龍街188巷 ↗
+                                </a>
+                            </div>
+                        </div>
+                        <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                            <div>
+                                <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SPEC 03</div>
+                                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">粗砂 / 火山岩</h3>
+                                <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">顆粒飽滿立體感強，適合大面牆、接待大廳或具主題張力的空間立面。</p>
+                            </div>
+                            <div style="margin-top:16px;">
+                                <a href="https://www.facebook.com/share/p/154XS6TRG5g/" target="_blank" rel="noopener noreferrer" class="action-btn-dark">
+                                    南港轉運站C棟 ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品經典格式：三欄下方單欄式長網頁深度說明 -->
+                    <div class="info-box" style="margin-bottom:22px; padding:22px;">
+                        <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; color:var(--brand-terracotta); margin-bottom:6px;">
+                            SANDSTONE &amp; CERAMIC SAND IN DEPTH
+                        </div>
+                        <h3 style="font-size:18px; font-weight:900; color:var(--text-dark); margin:0 0 12px;">
+                            為什麼桑德岩與陶砂骨能讓牆面更有溫度與層次？
+                        </h3>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 14px;">
+                            傳統平塗乳膠漆雖然乾淨俐落，但在大面積主牆或燈光充足的空間中，有時容易顯得單調平面；而天然石材雖具份量感，卻常受限於重量負荷、拼接縫隙與施工粉塵。桑德岩與陶砂骨立體塗料將天然砂岩與礦砂顆粒融入塗裝質感中，透過工匠手工批抹與紋理控制，讓每一道牆面都保有自然的顆粒起伏與呼吸感。當清晨自然光灑落，或夜間間接燈光、洗牆燈由側邊照亮牆面時，細微砂粒會在光影交錯間產生柔和明暗變化，讓空間既沉穩內斂又不失生動細節。
+                        </p>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 18px;">
+                            在實際應用上，無論是住宅的客廳電視牆、玄關端景牆、餐廳與廊道立面，或是咖啡廳、選物店、教會與公共場域的主視覺牆，都能依空間尺度與視覺重心挑選不同粗細與紋理表現。配合整體連貫的塗裝質感，牆面整體性更強，也能在一定程度上柔化底材微小的視覺起伏，營造出彷彿大自然岩層沉澱下來的踏實氛圍。
+                        </p>
+
+                        <h4 style="font-size:15.5px; font-weight:900; color:var(--text-dark); margin:0 0 8px;">
+                            從打底到完工：決定桑德岩質感的關鍵工序
+                        </h4>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 14px;">
+                            想要讓桑德岩與陶砂骨展現細膩且耐看的立體效果，前期的基面處理與施工節奏缺一不可。施工前會先確認牆面乾燥穩固，清除粉塵、油污與鬆動層，並依底材狀況進行修補整平與封閉底漆打底，讓後續材料抓附牢靠、色澤吃色均勻。進入批抹階段時，師傅會依選定的砂粒粗細與手感方向調整批刀角度與力道，讓砂粒分布自然而不呆板；待乾燥定型後再視需求進行局部修整與表面防護，兼顧視覺美感與日常使用耐用度。
+                        </p>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0;">
+                            在日常保養方面，桑德岩與陶砂骨牆面平時只需以除塵撢或柔軟乾布輕輕拂去浮塵即可保持清爽；若遇到輕微手印或局部髒污，建議先以微濕的軟布輕拭並保持通風乾燥，避免使用強酸鹼清潔劑或硬質刷具大力刷洗，就能長久維持礦物砂岩原本的溫潤光澤與立體層次。
+                        </p>
+                    </div>
+
+                    <div style="background:#F3EFE6; border-radius:12px; padding:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <div style="font-size:14.5px; font-weight:800;">想親自觸摸桑德岩與陶砂骨實體色板嗎？</div>
+                            <div style="font-size:12px; color:var(--text-mid);">歡迎與長闊有限公司聯繫預約看樣板或現場評估。</div>
+                        </div>
+                        <button type="button" onclick="switchView('contact')" style="background:var(--brand-terracotta); color:#FFF; border:none; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">
+                            前往聯絡資訊 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 立體塗料子頁：天然仿石（商品經典格式） -->
+            <div id="view-natural-stone" class="subpage-container">
+                <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+                <div class="subpage-card">
+                    <div class="subpage-header">
+                        <div class="subpage-tag">3D TEXTURE · NATURAL FAUX STONE</div>
+                        <h2 class="subpage-title" style="margin-bottom:6px;">天然仿石塗料</h2>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.65;">
+                            以天然彩砂與高耐候樹脂精製而成，重現天然石材的厚實紋理與色澤層次，兼具輕量化、無接縫包覆與優異耐候表現。
+                        </p>
+                    </div>
+
+                    <!-- 商品經典格式：三欄商品規格與案例 -->
+                    <div class="three-col-grid" style="margin-bottom:24px;">
+                        <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                            <div>
+                                <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SERIES 01 · 細紋石灰岩</div>
+                                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">細膩砂岩</h3>
+                                <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">質感細緻典雅、礦物層次溫潤自然，適合室內客廳主牆、玄關端景與商空接待立面。</p>
+                            </div>
+                            <div style="margin-top:16px;">
+                                <a href="https://www.facebook.com/share/p/1FFRsaHVsA/" target="_blank" rel="noopener noreferrer" class="action-btn-dark">
+                                    忠孝東四101 ↗
+                                </a>
+                            </div>
+                        </div>
+                        <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                            <div>
+                                <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SERIES 02 · 立體洞石與板岩</div>
+                                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">天然洞石 / 層岩肌理</h3>
+                                <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">透過批抹與壓紋手法營造自然石孔與風化岩層感，可依設計分割線條創造大器石材視覺。</p>
+                            </div>
+                        </div>
+                        <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                            <div>
+                                <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SERIES 03 · 建築立面專用</div>
+                                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">高耐候外牆仿石塗裝</h3>
+                                <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">具備抗紫外線、防水透氣與耐酸雨特性，大幅減輕建築結構負載，無傳統石材脫落風險。</p>
+                            </div>
+                            <div style="margin-top:16px;">
+                                <a href="https://www.facebook.com/share/p/19p5yHSnyG/" target="_blank" rel="noopener noreferrer" class="action-btn-dark">
+                                    宜蘭大德新108 ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品經典格式：三欄下方單欄式長網頁深度說明 -->
+                    <div class="info-box" style="margin-bottom:22px; padding:22px;">
+                        <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; color:var(--brand-terracotta); margin-bottom:6px;">
+                            NATURAL FAUX STONE COATING IN DEPTH
+                        </div>
+                        <h3 style="font-size:18px; font-weight:900; color:var(--text-dark); margin:0 0 12px;">
+                            天然仿石塗料：兼顧真石質感與建築安全性的理想選擇
+                        </h3>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 14px;">
+                            天然石材向來象徵穩重與尊貴，但傳統乾掛或濕貼石材不僅材料與吊裝成本高昂，每平方公尺動輒數十公斤的重量更對建築結構與外牆附著造成長期負擔；在地震頻繁或高溫多雨的氣候條件下，石材背填砂漿老化、白華滲出與板材剝落更成為維護隱憂。天然仿石塗料嚴選天然彩砂與高耐候高分子乳液調配而成，塗膜重量僅約傳統石材的十分之一，卻能高度還原天然花崗石、砂岩與洞石的礦物顆粒色澤與立體觸感。
+                        </p>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 18px;">
+                            在設計表現上，天然仿石塗料突破了天然石材受限於板材尺寸與異形切割的框架。無論是圓柱、弧形牆面、線板造型或是大尺度建築立面，都能順暢包覆並自由規劃石材分割溝縫與對花比例；色系上採用天然彩砂原色混合，不褪色、無明顯色差，讓室內主牆與建築外觀皆能展現渾然天成的石材氣韻。
+                        </p>
+
+                        <h4 style="font-size:15.5px; font-weight:900; color:var(--text-dark); margin:0 0 8px;">
+                            嚴謹打底與防護工序，確保長久耐候抗污
+                        </h4>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 14px;">
+                            施作天然仿石塗料時，基面整平與抗鹼封閉打底是決定成品耐久度的基礎。我們會先針對水泥基面或舊牆進行清潔修補與抗鹼底漆封閉，接著施作同色系彈性中塗與分割線放樣，再由專業工班進行主材批抹或噴塗造型，最後全面覆塗高耐候透明保護面漆。保護面漆能有效阻隔雨水滲透、空氣落塵與紫外線侵蝕，賦予牆面優異的自潔與耐擦洗能力。
+                        </p>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0;">
+                            日常維護方面，天然仿石牆面具備良好的撥水抗污性，一般灰塵可隨雨水自然沖刷或以清水沖洗；室內牆面則只需以除塵撢或微濕軟布輕拭即可保持潔淨，大幅降低日後翻修與保養成本。
+                        </p>
+                    </div>
+
+                    <div style="background:#F3EFE6; border-radius:12px; padding:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <div style="font-size:14.5px; font-weight:800;">想確認天然仿石色樣與室內外適用規劃嗎？</div>
+                            <div style="font-size:12px; color:var(--text-mid);">歡迎與長闊有限公司聯繫預約看樣板或諮詢現場評估。</div>
+                        </div>
+                        <button type="button" onclick="switchView('contact')" style="background:var(--brand-terracotta); color:#FFF; border:none; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">
+                            前往聯絡資訊 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 立體塗料子頁：多彩花崗（商品經典格式） -->
+            <div id="view-granite-paint" class="subpage-container">
+                <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+                <div class="subpage-card">
+                    <div class="subpage-header">
+                        <div class="subpage-tag">3D TEXTURE · MULTICOLOR GRANITE COATING</div>
+                        <h2 class="subpage-title" style="margin-bottom:6px;">多彩花崗 / 水包砂・水包水仿花崗石塗料</h2>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.65;">
+                            透過一次噴塗成形的多彩包覆微粒技術，高度擬真天然花崗石的豐富礦點層次與立體岩面質感，兼具輕量化結構安全與耐候抗裂表現。
+                        </p>
+                    </div>
+
+                    <!-- 商品經典格式：三欄商品規格與應用 -->
+                    <div class="three-col-grid" style="margin-bottom:24px;">
+                        <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                            <div>
+                                <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SERIES 01 · 平滑光面型</div>
+                                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">水包水 / 平面仿花崗</h3>
+                                <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">色點細膩分明、表面平整不易積塵，高度還原拋光或細紋花崗石材的典雅氣質。</p>
+                            </div>
+                        </div>
+                        <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                            <div>
+                                <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SERIES 02 · 立體火燒面</div>
+                                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">水包砂 / 荔枝面花崗質感</h3>
+                                <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">結合天然彩砂顆粒與多彩花紋，重現花崗石火燒面與荔枝面的立體粗獷觸感。</p>
+                            </div>
+                        </div>
+                        <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                            <div>
+                                <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SERIES 03 · 建築立面翻新</div>
+                                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">外牆拉皮與大廳柱體包覆</h3>
+                                <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">可依建築立面比例規劃分割溝縫與色系搭配，適用於透天別墅、集合住宅及商辦外觀。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品經典格式：三欄下方單欄式長網頁深度說明 -->
+                    <div class="info-box" style="margin-bottom:22px; padding:22px;">
+                        <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; color:var(--brand-terracotta); margin-bottom:6px;">
+                            MULTICOLOR GRANITE COATING IN DEPTH
+                        </div>
+                        <h3 style="font-size:18px; font-weight:900; color:var(--text-dark); margin:0 0 12px;">
+                            多彩花崗塗料：以輕盈塗層展現天然花崗石的磅礴氣度
+                        </h3>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 14px;">
+                            花崗石材因其黑白灰交織的結晶礦點與莊重穩健的視覺感，向來是建築外立面、門廳柱體與公共空間的經典首選。然而，實體花崗石板材不僅重量沉重、施工需仰賴繁複的乾掛鐵件或濕式水泥砂漿貼附，在地震頻繁或高濕度氣候下，長期更可能面臨背填白華、接縫滲水與石材鬆動剝落的安全疑慮；遇到圓柱、弧形梁柱或造型線板時，也難以做到無縫包覆。多彩花崗塗料透過高科技水性樹脂微粒包覆技術，將多種天然礦物色澤融合於同一塗層中，只需一次噴塗便能呈現層次豐富的天然花崗石紋理，將原本每平方公尺數十公斤的石材負載減輕至數公斤以內。
+                        </p>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 18px;">
+                            除了大幅提升建築結構安全性與施工效率外，多彩花崗塗料在設計彈性與耐候防護上同樣表現出色。無論是新建透天別墅外觀、老屋磁磚免敲除拉皮翻新，或是室內接待大廳、電梯間與商業空間立面，皆可依設計圖面精準放樣石材分割線條，並自由挑選暖米黃、經典芝麻灰、沉穩黑金砂等多元石材色系。完工後搭配高耐候透明保護面漆，能有效抵禦紫外線照射、酸雨侵蝕與空氣落塵附著，讓建築立面長保清爽大器。
+                        </p>
+
+                        <h4 style="font-size:15.5px; font-weight:900; color:var(--text-dark); margin:0 0 8px;">
+                            標準施工工序與日常維護說明
+                        </h4>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 14px;">
+                            施作多彩花崗塗料前，工班會先針對基面進行徹底清潔、裂縫修補與整平打底，並塗佈專用抗鹼封閉底漆與同色系彈性中塗，確保底材顏色均勻並阻隔水泥鹼性成分；隨後依設計比例貼設石材分割膠帶，使用專用噴槍進行多彩花崗主材均勻噴塗，並於適當時機撕除膠帶修整邊緣線條；最後待主材完全乾燥固化後，全面塗佈高耐候防塵保護面漆，賦予牆面優異的撥水抗污與耐擦洗性能。
+                        </p>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0;">
+                            日常保養方面，多彩花崗牆面具備良好的耐候與防污特性，外牆經雨水自然沖刷即可維持潔淨；若局部累積灰塵或髒污，只需以清水或中性清潔劑搭配軟毛刷、海綿輕柔擦洗即可恢復如新，兼顧美觀氣派與長期維護便利性。
+                        </p>
+                    </div>
+
+                    <div style="background:#F3EFE6; border-radius:12px; padding:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <div style="font-size:14.5px; font-weight:800;">想參考多彩花崗色板或諮詢外牆／室內規劃嗎？</div>
+                            <div style="font-size:12px; color:var(--text-mid);">歡迎與長闊有限公司聯繫預約看樣板或現場評估。</div>
+                        </div>
+                        <button type="button" onclick="switchView('contact')" style="background:var(--brand-terracotta); color:#FFF; border:none; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">
+                            前往聯絡資訊 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 立體塗料子頁：浮雕紋理 -->
+            <div id="view-relief" class="subpage-container">
+                <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+                <div class="subpage-card">
+                    <div class="subpage-header">
+                        <div class="subpage-tag">3D TEXTURE · RELIEF SCULPTURE</div>
+                        <h2 class="subpage-title" style="margin-bottom:6px;">浮雕紋理 / 手工造型藝術塗料</h2>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.65;">
+                            透過專業鏝刀、滾筒與造型模具手工塑造立體起伏線條，在燈光照射下展現豐富明暗陰影與雕塑感。
+                        </p>
+                    </div>
+
+                    <div class="three-col-grid" style="margin-bottom:22px;">
+                        <div class="info-box">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">STYLE 01</div>
+                            <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">浪潮與梳紋肌理</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">規律而流暢的線性起伏，放大空間延伸感，適合走廊與客廳主視覺牆。</p>
+                        </div>
+                        <div class="info-box">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">STYLE 02</div>
+                            <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">不規則岩層批抹</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">隨性厚薄堆疊出自然岩壁感，搭配金屬釉或柔霧面漆更具藝術張力。</p>
+                        </div>
+                        <div class="info-box">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">STYLE 03</div>
+                            <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">訂製圖騰浮雕</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">可依設計圖面客製幾何或植物浮雕紋樣，打造獨一無二的空間端景。</p>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size:15px; font-weight:800; margin-bottom:10px;">標準施工工序</h3>
+                    <div class="step-list" style="margin-bottom:22px;">
+                        <div class="step-item">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 01</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">基面清潔與底漆封閉</div>
+                            <div style="font-size:12px; color:var(--text-mid);">確保牆面平整乾燥並強化附著力。</div>
+                        </div>
+                        <div class="step-item">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 02</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">造型主材批抹塑形</div>
+                            <div style="font-size:12px; color:var(--text-mid);">依設計紋理手工堆疊或壓印立體圖案。</div>
+                        </div>
+                        <div class="step-item">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 03</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">乾燥打磨與色層暈染</div>
+                            <div style="font-size:12px; color:var(--text-mid);">修整銳角並上色突顯凹凸立體層次。</div>
+                        </div>
+                        <div class="step-item">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 04</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">耐污保護面漆塗裝</div>
+                            <div style="font-size:12px; color:var(--text-mid);">形成防塵抗污保護膜，方便日常清潔。</div>
+                        </div>
+                    </div>
+
+                    <!-- 標準施工工序下方：單欄式深度介紹 -->
+                    <div class="info-box" style="margin-bottom:22px; padding:22px;">
+                        <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; color:var(--brand-terracotta); margin-bottom:6px;">
+                            RELIEF SCULPTURE COATING IN DEPTH
+                        </div>
+                        <h3 style="font-size:18px; font-weight:900; color:var(--text-dark); margin:0 0 12px;">
+                            手工浮雕紋理：賦予牆面雕塑般的立體光影與藝術靈魂
+                        </h3>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 14px;">
+                            浮雕紋理立體塗料以高強度礦物造型骨材為基底，結合工匠純熟的鏝刀筆觸、梳齒工具與立體壓紋技法，讓原本平面的牆體轉化為富有凹凸起伏的立體藝術作品。不同於壁紙或制式壁板的重複印刷感，每一道手工批抹的弧度、厚度與肌理走勢皆獨一無二；搭配軌道燈、嵌燈或間接燈帶投射時，高低落差所形成的柔和明暗陰影會隨時間與視角流動，為空間注入深邃的視覺焦點。
+                        </p>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 18px;">
+                            在空間應用方面，浮雕紋理極為適合用於玄關迎賓端景、客廳電視背景牆、餐廳主牆、梯間挑高立面，以及精品門市、藝廊、咖啡廳與飯店大廳等商業場域。透過單色極簡純白、大地砂岩色或雙色金屬釉暈染手法，既能融入侘寂（Wabi-Sabi）、現代極簡與北歐自然風格，也能展現低調奢華的精品空間氣韻。
+                        </p>
+
+                        <h4 style="font-size:15.5px; font-weight:900; color:var(--text-dark); margin:0 0 8px;">
+                            材質韌性與日常清潔保養要點
+                        </h4>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0;">
+                            高品質浮雕造型主材兼具優異的附著力與微彈性，乾燥固化後結構扎實、不易龜裂掉粉，並可施作於水泥粉光牆、矽酸鈣板與木作底材上。日常保養時，只需定期使用軟毛除塵撢或吸塵器毛刷頭輕拂紋理溝槽即可維持清爽；若表面沾附輕微髒污，搭配微濕軟布輕拭並自然風乾即可，讓藝術牆面長久保持細膩立體質感。
+                        </p>
+                    </div>
+
+                    <div style="background:#F3EFE6; border-radius:12px; padding:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <div style="font-size:14.5px; font-weight:800;">想討論專屬浮雕紋理或預約樣板打樣嗎？</div>
+                            <div style="font-size:12px; color:var(--text-mid);">歡迎與長闊有限公司聯繫，依空間風格提供客製紋理建議。</div>
+                        </div>
+                        <button type="button" onclick="switchView('contact')" style="background:var(--brand-terracotta); color:#FFF; border:none; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">
+                            前往聯絡資訊 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 立體塗料子頁：後製清水模（含背景圖 + STEP 01~05 + 長篇深度說明） -->
+            <div id="view-concrete" class="subpage-container">
+                <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+                <div class="subpage-card" style="position:relative; overflow:hidden; background-image:linear-gradient(rgba(250, 248, 245, 0.86), rgba(250, 248, 245, 0.90)), url('./474581347_610038515309510_4590129003933815654_n.jpg'); background-size:cover; background-position:center;">
+                    <div class="subpage-header">
+                        <div class="subpage-tag">3D TEXTURE · ARCHITECTURAL CONCRETE</div>
+                        <h2 class="subpage-title" style="margin-bottom:6px;">後製清水模 / 仿清水混凝土塗料</h2>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.65;">
+                            無需拆牆灌漿即可重現安藤忠雄式建築清水模的冷靜灰階、模板分割線與圓形螺栓孔細節，兼具防水抗污保護。
+                        </p>
+                    </div>
+
+                    <div class="three-col-grid" style="margin-bottom:22px;">
+                        <div class="info-box" style="background:rgba(245, 242, 235, 0.94);">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">FINISH 01</div>
+                            <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">細緻粉光清水模</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">平滑細膩的灰階雲彩變化，呈現現代極簡與日式侘寂靜謐氛圍。</p>
+                        </div>
+                        <div class="info-box" style="background:rgba(245, 242, 235, 0.94);">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">FINISH 02</div>
+                            <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">模板分割與孔位工法</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">精準放樣對縫線與錐形孔洞比例，還原真實建築澆置清水混凝土神韻。</p>
+                        </div>
+                        <div class="info-box" style="background:rgba(245, 242, 235, 0.94);">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">FINISH 03</div>
+                            <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">室內外全基面適用</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">可施作於水泥牆、矽酸鈣板、木作櫃體及建築外牆，耐候不易起砂。</p>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size:15px; font-weight:800; margin-bottom:10px;">標準施工工序</h3>
+                    <div class="step-list" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); margin-bottom:22px;">
+                        <div class="step-item" style="background:rgba(245, 242, 235, 0.94);">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 01</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">基面整平與打底</div>
+                            <div style="font-size:12px; color:var(--text-mid);">全面批土砂磨整平，消除接縫與孔洞。</div>
+                        </div>
+                        <div class="step-item" style="background:rgba(245, 242, 235, 0.94);">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 02</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">分割線與孔位放樣</div>
+                            <div style="font-size:12px; color:var(--text-mid);">依牆面尺度規劃模板分割比例與孔位。</div>
+                        </div>
+                        <div class="step-item" style="background:rgba(245, 242, 235, 0.94);">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 03</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">抗鹼底漆打底保護</div>
+                            <div style="font-size:12px; color:var(--text-mid);">使用抗鹼底漆讓背景顏色均勻且隔絕水泥的鹼性成分讓顏色穩定且不容易產生白華現象。</div>
+                        </div>
+                        <div class="step-item" style="background:rgba(245, 242, 235, 0.94);">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 04</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">灰階暈染與肌理堆疊</div>
+                            <div style="font-size:12px; color:var(--text-mid);">多道批抹渲染，營造自然深淺水漬與氣孔質感。</div>
+                        </div>
+                        <div class="step-item" style="background:rgba(245, 242, 235, 0.94);">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 05</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">保護面漆完工</div>
+                            <div style="font-size:12px; color:var(--text-mid);">塗佈消光防水耐污保護層，不反光且易保養。</div>
+                        </div>
+                    </div>
+
+                    <!-- 標準施工工序下方：單欄式深度介紹 -->
+                    <div class="info-box" style="background:rgba(245, 242, 235, 0.95); margin-bottom:22px; padding:22px;">
+                        <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; color:var(--brand-terracotta); margin-bottom:6px;">
+                            ARCHITECTURAL CONCRETE COATING IN DEPTH
+                        </div>
+                        <h3 style="font-size:18px; font-weight:900; color:var(--text-dark); margin:0 0 12px;">
+                            後製清水模塗料：兼顧建築純粹美學與多元基面適應力的塗裝工藝
+                        </h3>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 14px;">
+                            傳統灌漿清水模在結構澆置階段即需仰賴高精度模板、嚴格配比與一次成型的施工條件，一旦拆模後出現蜂窩、色差或冷縫便難以事後修飾，且無法應用於既成建物翻新或室內輕隔間。後製清水模塗料則以專用礦物水泥基材料與多層次灰階渲染技法，在既有的建築外牆或室內牆面上，精準重現清水混凝土沉穩內斂的雲彩水痕、微氣孔肌理、模板分割縫與螺栓孔細節，讓每一座空間都能擁有純粹而靜謐的現代建築氣質。
+                        </p>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 18px;">
+                            在基面相容性與應用彈性上，後製清水模塗料幾乎不受傳統建築結構限制，可廣泛施作於一般水泥粉光牆、RC 結構牆、矽酸鈣板輕隔間、木作造型牆與隱藏門片，甚至能用於透天別墅外觀、商業空間立面與舊屋拉皮翻新。透過抗鹼底漆的完整封閉與消光耐候保護面漆的防護，不僅能有效抑制水泥鹼性析出與白華問題，更解決了傳統素面水泥容易吃色、起砂與滲水受潮的困擾。
+                        </p>
+
+                        <h4 style="font-size:15.5px; font-weight:900; color:var(--text-dark); margin:0 0 8px;">
+                            灰階層次客製與日常清潔維護方式
+                        </h4>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0;">
+                            後製清水模可依空間採光條件與設計風格，客製調整淺灰、中灰至深灰的明度比例，並自由決定是否保留模板分割線與孔位裝飾，打造從極簡無縫粉光到經典建築清水模的多樣表情。日常保養方面，由於表面已覆蓋防水耐污消光保護層，室內牆面只需以乾布或微濕軟布輕拭即可去除灰塵手印；外牆立面則具備優異的耐候抗污與撥水能力，長久維持清爽俐落的建築外觀。
+                        </p>
+                    </div>
+
+                    <div style="background:rgba(243, 239, 230, 0.95); border-radius:12px; padding:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <div style="font-size:14.5px; font-weight:800;">想規劃室內或建築外牆後製清水模嗎？</div>
+                            <div style="font-size:12px; color:var(--text-mid);">歡迎與長闊有限公司聯繫，預約現場評估與色板確認。</div>
+                        </div>
+                        <button type="button" onclick="switchView('contact')" style="background:var(--brand-terracotta); color:#FFF; border:none; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">
+                            前往聯絡資訊 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 立體塗料子頁：環保石皮 -->
+            <div id="view-stone-veneer" class="subpage-container">
+                <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+                <div class="subpage-card">
+                    <div class="subpage-header">
+                        <div class="subpage-tag">3D TEXTURE · ECO STONE VENEER</div>
+                        <h2 class="subpage-title" style="margin-bottom:6px;">環保石皮 / 輕量化天然石材薄片</h2>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.65;">
+                            取自天然板岩與砂岩表層剝離工藝，厚度僅約 1.5–3mm，保留真實天然岩石肌理與觸感，同時具備輕量、可彎曲包覆與低碳低粉塵施工優勢。
+                        </p>
+                    </div>
+
+                    <div class="three-col-grid" style="margin-bottom:22px;">
+                        <div class="info-box">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">FEATURE 01 · 極致輕薄可彎曲</div>
+                            <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">厚度僅約 1.5–3mm</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">重量僅為傳統石材的二十分之一，大幅減輕牆面與結構負載，更可順應圓柱、弧形牆面與櫃體轉角彎曲貼合。</p>
+                        </div>
+                        <div class="info-box">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">FEATURE 02 · 真實天然礦石紋理</div>
+                            <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">每一片皆獨一無二</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">表層為真實天然岩石結晶與礦物層次，非印刷仿製貼皮，呈現沉穩大器的自然岩面光澤與粗獷觸感。</p>
+                        </div>
+                        <div class="info-box">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">FEATURE 03 · 環保低碳低粉塵</div>
+                            <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">快速裁切無重度噪音</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">節省大量天然石礦開採量，現場僅需專用剪具或圓鋸即可精準裁切，減少重型石材切割粉塵與施工工期。</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box" style="margin-bottom:22px;">
+                        <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:6px;">APPLICATIONS &amp; SUBSTRATES</div>
+                        <h3 style="font-size:15.5px; font-weight:800; margin-bottom:8px;">適用空間與基面相容性</h3>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.7; margin:0;">
+                            廣泛適用於<strong>客廳電視主牆、玄關端景牆、餐廳背牆、商業空間門面、大樓梯廳與圓柱包柱</strong>，亦可直接貼覆於<strong>水泥粉光牆、矽酸鈣板、木作夾板、系統櫃門片及舊有平整磁磚面</strong>，讓老屋翻新或室內裝修無需大規模敲除即可展現天然石材氣勢。
+                        </p>
+                    </div>
+
+                    <h3 style="font-size:15px; font-weight:800; margin-bottom:10px;">標準施工工序</h3>
+                    <div class="step-list" style="margin-bottom:22px;">
+                        <div class="step-item">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 01</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">基面清潔與整平打底</div>
+                            <div style="font-size:12px; color:var(--text-mid);">清除牆面粉塵油污並確認乾燥平整，必要時塗佈專用底漆強化附著。</div>
+                        </div>
+                        <div class="step-item">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 02</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">尺寸放樣與裁切對花</div>
+                            <div style="font-size:12px; color:var(--text-mid);">依牆面分割比例試排紋理方向，精準裁切開孔與收邊尺寸。</div>
+                        </div>
+                        <div class="step-item">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 03</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">專用黏著劑批抹貼合</div>
+                            <div style="font-size:12px; color:var(--text-mid);">均勻塗佈高強度彈性黏著劑並滾壓排氣，確保石皮邊角密實貼合。</div>
+                        </div>
+                        <div class="step-item">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">STEP 04</div>
+                            <div style="font-size:13.5px; font-weight:800; margin:4px 0;">接縫修飾與防護完工</div>
+                            <div style="font-size:12px; color:var(--text-mid);">視設計需求進行密貼或留縫修飾，並塗佈石材防污保護劑提升耐污性。</div>
+                        </div>
+                    </div>
+
+                    <div style="background:#F3EFE6; border-radius:12px; padding:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <div style="font-size:14.5px; font-weight:800;">想看環保石皮實體紋理色板嗎？</div>
+                            <div style="font-size:12px; color:var(--text-mid);">歡迎與長闊有限公司聯繫預約看樣或現場丈量規劃。</div>
+                        </div>
+                        <button type="button" onclick="switchView('contact')" style="background:var(--brand-terracotta); color:#FFF; border:none; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">
+                            前往聯絡資訊 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 外牆塗料 -->
+        <section id="view-exterior" class="view-section">
+            <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+            <div class="subpage-card">
+                <div class="subpage-header">
+                    <div class="subpage-tag">EXTERIOR COATING SYSTEMS</div>
+                    <h2 class="subpage-title">外牆高耐候塗裝系統</h2>
+                    <p style="font-size:13.5px; color:var(--text-mid); margin-top:6px;">
+                        針對台灣海島型潮濕多雨、強紫外線與溫差環境規劃，兼顧建築外觀美學與長期防水保護。
+                    </p>
+                </div>
+
+                <div class="three-col-grid" style="margin-bottom:20px;">
+                    <div class="info-box">
+                        <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SYSTEM 01</div>
+                        <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">高彈性防水抗裂外牆漆</h3>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">具備優異伸長率與抗裂橋接能力，有效阻隔雨水滲入水泥微裂縫，預防壁癌與滲漏。</p>
+                    </div>
+                    <div class="info-box">
+                        <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SYSTEM 02</div>
+                        <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">氟碳／矽丙耐候自潔塗裝</h3>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">抗紫外線不粉化、低靜電不易沾附空氣落塵，雨水沖刷即可帶走表面髒污。</p>
+                    </div>
+                    <div class="info-box">
+                        <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">SYSTEM 03</div>
+                        <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">舊屋磁磚免敲除拉皮翻新</h3>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">透過專用介面底漆與彈性整平層，免去高噪音敲除磁磚工程，安全快速翻新建築立面。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 隔熱塗料 -->
+        <section id="view-insulation" class="view-section">
+            <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+            <div class="subpage-card">
+                <div class="subpage-header">
+                    <div class="subpage-tag">THERMAL REFLECTIVE &amp; INSULATION COATINGS</div>
+                    <h2 class="subpage-title">建築節能隔熱防水塗料</h2>
+                    <p style="font-size:13.5px; color:var(--text-mid); margin-top:6px;">
+                        透過高太陽熱反射率與中空隔熱微球技術，阻隔輻射熱傳導至室內，打造涼爽節能的居住與廠房環境。
+                    </p>
+                </div>
+
+                <div class="three-col-grid" style="margin-bottom:20px;">
+                    <div class="info-box">
+                        <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">BENEFIT 01</div>
+                        <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">頂樓露台隔熱兼防水</h3>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">有效降低屋頂樓板表面溫度，減緩熱脹冷縮對防水層的破壞並改善頂樓悶熱。</p>
+                    </div>
+                    <div class="info-box">
+                        <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">BENEFIT 02</div>
+                        <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">西曬外牆斷熱降溫</h3>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">針對西曬牆面施作隔熱面塗，減少午後熱能蓄積至夜間，提升室內空調效率。</p>
+                    </div>
+                    <div class="info-box">
+                        <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">BENEFIT 03</div>
+                        <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">鐵皮浪板降溫與防鏽延長</h3>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">適用於廠房與住宅鐵皮屋頂，降低夏季室內高溫並延緩金屬板材鏽蝕老化。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5-B. RFX-6500輻射散熱材料說明專頁 -->
+        <section id="view-rfx6500" class="view-section">
+            <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+            <div class="subpage-card">
+                <div class="subpage-header">
+                    <div class="subpage-tag">RADIATIVE COOLING FUNCTIONAL MATERIAL</div>
+                    <h2 class="subpage-title">RFX-6500｜建築外牆輻射散熱功能材料</h2>
+                </div>
+
+                <!-- 第一區｜RFX-6500 主視覺 Hero Section -->
+                <div style="background:linear-gradient(135deg, #0F2942 0%, #153656 100%); color:#FFFFFF; border-radius:16px; padding:28px 28px; margin-bottom:20px; box-shadow:0 8px 24px rgba(15, 41, 66, 0.16);">
+                    <div style="font-size:13px; font-weight:800; letter-spacing:0.06em; color:#7CC4BD; margin-bottom:8px;">
+                        RFX-6500
+                    </div>
+                    <h3 style="font-size:clamp(22px, 3vw, 30px); font-weight:900; line-height:1.25; margin:0 0 10px; color:#FFFFFF;">
+                        建築外牆輻射散熱功能材料
+                    </h3>
+                    <div style="font-size:15px; font-weight:700; color:#E2E8F0; margin-bottom:18px;">
+                        隔熱之外，讓熱有機會向外散逸。
+                    </div>
+                    <div style="border-top:1px solid rgba(255, 255, 255, 0.28); padding-top:16px; font-size:14px; color:#E2E8F0; line-height:1.85;">
+                        <p style="margin:0;">
+                            重新思考建築表面熱管理。透過高發射率材料設計與複合粉體技術，探索建築外牆熱輻射交換的另一種可能。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SECTION 01｜外牆輻射散熱功能材料介紹 -->
+                <div class="info-box" style="padding:24px; margin-bottom:20px; background:#FAF8F5;">
+                    <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; color:var(--brand-terracotta); margin-bottom:6px;">
+                        SECTION 01 · EXTERIOR WALL RADIATIVE COOLING MATERIAL
+                    </div>
+                    <h3 style="font-size:clamp(20px, 2.6vw, 26px); font-weight:900; color:var(--text-dark); margin:0 0 6px; line-height:1.3;">
+                        RFX-6500
+                    </h3>
+                    <h4 style="font-size:clamp(17px, 2.2vw, 21px); font-weight:900; color:var(--text-dark); margin:0 0 8px; line-height:1.35;">
+                        建築外牆輻射散熱功能材料
+                    </h4>
+                    <div style="font-size:15px; font-weight:800; color:var(--brand-terracotta); margin-bottom:14px; line-height:1.5;">
+                        隔熱之外，讓熱有機會向外散逸。
+                    </div>
+                    <div style="font-size:13.5px; color:var(--text-mid); line-height:1.85;">
+                        <p style="margin:0 0 12px;">
+                            傳統隔熱材料與隔熱塗裝，主要透過降低熱傳導、阻隔熱能傳遞或利用反射降低太陽熱能吸收等方式，減少熱量進入建築，<strong style="color:var(--text-dark); font-weight:900;">目前的反射型隔熱材料只有白色效果最佳，其餘顏色會大幅減少熱反射率</strong>；RFX-6500的方式是透過吸熱、導熱均熱後轉為輻射散熱達熱平衡，將建築物吸收的熱量迅速轉為輻射散熱對外散熱，所以<strong style="color:var(--text-dark); font-weight:900;">色彩並不影響由內向外的輻射散熱發散效果</strong>。
+                        </p>
+                        <p style="margin:0 0 12px;">
+                            RFX-6500 以高發射率材料設計為核心，結合多種材料與不同粒徑的複合粉體技術，針對建築外牆塗裝系統，探索熱輻射交換與表面熱管理的應用。
+                        </p>
+                        <p style="margin:0 0 14px;">
+                            讓建築表面的熱管理，不只著眼於阻隔，也思考熱能如何有機會向外散逸。
+                        </p>
+                        <p style="margin:0; font-size:14.5px; font-weight:900; color:var(--text-dark);">
+                            RFX-6500｜建築外牆熱管理材料新方向。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 第二區｜為什麼房屋內部往往比外界更熱？ -->
+                <div class="info-box" style="padding:24px; margin-bottom:20px; background:#FAF8F5;">
+                    <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; color:var(--brand-terracotta); margin-bottom:6px;">
+                        SECTION 02 · THERMAL STORAGE &amp; HEAT TRANSFER
+                    </div>
+                    <h3 style="font-size:clamp(19px, 2.5vw, 24px); font-weight:900; color:var(--text-dark); margin:0 0 12px; line-height:1.35;">
+                        為什麼外面已經沒有陽光，屋內卻還是很熱？
+                    </h3>
+                    <div style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin-bottom:18px;">
+                        <p style="margin:0 0 8px;">許多人都有相同的經驗：</p>
+                        <p style="margin:0 0 8px;">
+                            白天太陽照射房屋，屋頂與外牆逐漸升溫。到了傍晚，外界氣溫開始下降，室內卻仍然悶熱，甚至到了夜晚，室內依然感受到白天累積的熱。
+                        </p>
+                        <p style="margin:0;">
+                            這並不只是空氣溫度的問題，而是建築在白天吸收、儲存與傳遞熱能的結果。
+                        </p>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin-bottom:18px;">
+                        <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                            <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                                01｜建築表面吸收日照能量
+                            </div>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0;">
+                                陽光照射屋頂、外牆及其他建築表面，其中部分太陽能量被表面吸收，使材料溫度升高。
+                            </p>
+                        </div>
+
+                        <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                            <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                                02｜熱量逐漸進入建築構造
+                            </div>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0;">
+                                外牆、屋頂、混凝土、磚材等構造會透過熱傳導將熱量傳遞至內側。窗戶、門、通風及其他建築部位也可能帶來熱量。
+                            </p>
+                        </div>
+
+                        <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                            <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                                03｜建築材料累積熱能
+                            </div>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0;">
+                                混凝土、磚牆及其他具有熱容量的材料，在日照期間吸收並儲存熱能。這些材料並不會在太陽下山後立即冷卻。
+                            </p>
+                        </div>
+
+                        <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                            <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                                04｜熱量持續向室內釋放
+                            </div>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0;">
+                                即使室外空氣開始降溫，白天蓄積於建築構造中的熱能，仍可能持續向室內傳遞，造成室內溫度下降較慢。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="background:#F3EFE6; border-left:4px solid var(--brand-terracotta); border-radius:10px; padding:16px 18px;">
+                        <div style="font-size:15.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                            建築熱管理，不只要考慮熱如何進來，也要思考熱如何離開。
+                        </div>
+                        <p style="font-size:13.5px; color:var(--text-mid); line-height:1.8; margin:0;">
+                            透過建築構造、隔熱、通風、遮陽及表面熱輻射等不同設計策略，才能從多個角度改善建築的熱環境。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 第三區｜熱的傳遞，並不只有一種方式 -->
+                <div class="info-box" style="padding:24px; margin-bottom:20px; background:#FAF8F5;">
+                    <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; color:var(--brand-terracotta); margin-bottom:6px;">
+                        SECTION 03 · THREE MODES OF HEAT TRANSFER
+                    </div>
+                    <h3 style="font-size:clamp(19px, 2.5vw, 24px); font-weight:900; color:var(--text-dark); margin:0 0 8px; line-height:1.35;">
+                        熱的傳遞，並不只有一種方式
+                    </h3>
+                    <div style="font-size:16px; font-weight:800; color:var(--text-dark); margin-bottom:12px;">
+                        熱能傳遞的三種方式
+                    </div>
+                    <div style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin-bottom:18px;">
+                        <p style="margin:0 0 8px;">在建築物中，熱能的傳遞主要可分為熱傳導、熱對流與熱輻射。</p>
+                        <p style="margin:0;">三種機制共同影響建築表面的熱平衡，理解它們的差異，才能更完整地思考建築熱管理。</p>
+                    </div>
+
+                    <div class="three-col-grid" style="margin-bottom:18px;">
+                        <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                            <div style="font-size:15px; font-weight:900; color:var(--text-dark); margin-bottom:8px;">
+                                熱傳導｜Conduction
+                            </div>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0 0 8px;">
+                                熱能透過材料本身傳遞。
+                            </p>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0;">
+                                例如：日照使屋頂或外牆升溫，熱能透過混凝土、磚材及其他建築構造向內傳遞。
+                            </p>
+                        </div>
+
+                        <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                            <div style="font-size:15px; font-weight:900; color:var(--text-dark); margin-bottom:8px;">
+                                熱對流｜Convection
+                            </div>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0 0 8px;">
+                                熱能透過空氣或流體的流動傳遞。
+                            </p>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0;">
+                                例如：熱空氣上升、風帶走外牆表面熱量，或室內外空氣交換所造成的熱能傳遞。
+                            </p>
+                        </div>
+
+                        <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                            <div style="font-size:15px; font-weight:900; color:var(--text-dark); margin-bottom:8px;">
+                                熱輻射｜Radiation
+                            </div>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0 0 8px;">
+                                熱能透過電磁波進行交換，不需要依靠物質接觸，也不需要透過空氣流動才能發生。
+                            </p>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0;">
+                                例如：太陽透過輻射將能量傳送到地球；建築表面也會持續發射及吸收熱輻射。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="background:#F3EFE6; border-left:4px solid var(--brand-terracotta); border-radius:10px; padding:16px 18px; margin-bottom:22px;">
+                        <div style="font-size:15.5px; font-weight:900; color:var(--text-dark); margin-bottom:8px;">
+                            三種機制各有不同
+                        </div>
+                        <div style="font-size:13.5px; color:var(--text-mid); line-height:1.8;">
+                            <p style="margin:0 0 6px;">熱傳導需要透過材料傳遞。</p>
+                            <p style="margin:0 0 6px;">熱對流與流體的移動有關。</p>
+                            <p style="margin:0 0 10px;">熱輻射則是物體表面與周遭環境之間，透過電磁波進行熱能交換。</p>
+                            <p style="margin:0; font-weight:800; color:var(--text-dark);">
+                                RFX-6500 所著重的，是熱輻射交換這個不同於傳統單純阻隔熱傳導的材料設計方向。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 03 末端圖面：三種熱傳遞方式三欄圖卡（引用附圖 2、3、4） -->
+                    <div style="background:#FFFFFF; border:1px solid var(--border-subtle); border-radius:14px; padding:20px;">
+                        <h4 style="font-size:18px; font-weight:900; color:var(--text-dark); margin:0 0 14px;">
+                            三種熱傳遞方式
+                        </h4>
+                        <div class="three-col-grid">
+                            <div style="text-align:center;">
+                                <div style="height:210px; border-radius:14px; overflow:hidden; border:1px solid var(--border-subtle); background:#FFFFFF; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
+                                    <img src="./RFX6500_31.jpg" alt="熱傳導 - 熱能透過材料傳遞" style="width:100%; height:100%; object-fit:contain; display:block;" onerror="this.style.display='none';">
+                                </div>
+                                <div style="font-size:15px; font-weight:900; color:var(--text-dark); margin-bottom:4px;">熱傳導</div>
+                                <div style="font-size:12.5px; color:var(--text-mid);">熱能透過材料傳遞</div>
+                            </div>
+
+                            <div style="text-align:center;">
+                                <div style="height:210px; border-radius:14px; overflow:hidden; border:1px solid var(--border-subtle); background:#FFFFFF; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
+                                    <img src="./RFX6500_32.jpg" alt="熱對流 - 熱能透過流體移動" style="width:100%; height:100%; object-fit:contain; display:block;" onerror="this.style.display='none';">
+                                </div>
+                                <div style="font-size:15px; font-weight:900; color:var(--text-dark); margin-bottom:4px;">熱對流</div>
+                                <div style="font-size:12.5px; color:var(--text-mid);">熱能透過流體移動</div>
+                            </div>
+
+                            <div style="text-align:center;">
+                                <div style="height:210px; border-radius:14px; overflow:hidden; border:1px solid var(--border-subtle); background:#FFFFFF; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
+                                    <img src="./RFX6500_33.jpg" alt="熱輻射 - 熱能透過電磁波交換" style="width:100%; height:100%; object-fit:contain; display:block;" onerror="this.style.display='none';">
+                                </div>
+                                <div style="font-size:15px; font-weight:900; color:var(--text-dark); margin-bottom:4px;">熱輻射</div>
+                                <div style="font-size:12.5px; color:var(--text-mid);">熱能透過電磁波交換</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第四區｜熱輻射的特性：讓熱有機會向外散出 -->
+                <div class="info-box" style="padding:24px; margin-bottom:20px; background:#FAF8F5;">
+                    <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; color:var(--brand-terracotta); margin-bottom:6px;">
+                        SECTION 04 · CHARACTERISTICS OF THERMAL RADIATION
+                    </div>
+                    <h3 style="font-size:clamp(19px, 2.5vw, 24px); font-weight:900; color:var(--text-dark); margin:0 0 8px; line-height:1.35;">
+                        熱輻射的特性：讓熱有機會向外散出
+                    </h3>
+                    <div style="font-size:16px; font-weight:800; color:var(--text-dark); margin-bottom:12px;">
+                        熱輻射，是物體與環境交換熱能的方式之一。
+                    </div>
+                    <div style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin-bottom:18px;">
+                        <p style="margin:0 0 8px;">所有溫度高於絕對零度的物體，都會以熱輻射方式發射能量。</p>
+                        <p style="margin:0 0 8px;">建築外牆在吸收日照與其他熱能後，表面溫度會隨環境及材料特性變化。當表面與周遭環境存在適當的熱輻射交換條件時，表面便可能透過熱輻射向周遭發射能量。</p>
+                        <p style="margin:0 0 6px;">熱輻射不需要透過空氣流動才能傳遞。</p>
+                        <p style="margin:0;">這也是熱輻射與熱對流不同的重要特性。</p>
+                    </div>
+
+                    <div class="three-col-grid" style="margin-bottom:18px;">
+                        <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                            <div style="font-size:15px; font-weight:900; color:var(--text-dark); margin-bottom:8px;">
+                                什麼是熱輻射發射率？
+                            </div>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0 0 8px;">
+                                發射率（Emissivity）是描述材料表面發射熱輻射能力的物理特性，其數值介於 0 與 1 之間。
+                            </p>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0 0 8px;">
+                                發射率越高，代表在相同溫度及相應的比較條件下，表面具有較高的熱輻射發射能力。
+                            </p>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0 0 8px;">
+                                但高發射率並不等於一定會降溫。
+                            </p>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0;">
+                                實際的淨熱輻射交換，仍取決於表面溫度、周遭環境的輻射溫度、表面特性、可視環境及其他熱傳遞條件。
+                            </p>
+                        </div>
+
+                        <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                            <div style="font-size:15px; font-weight:900; color:var(--text-dark); margin-bottom:8px;">
+                                為什麼要重視外牆的熱輻射特性？
+                            </div>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0 0 8px;">
+                                建築表面除了吸收日照，也會與天空、地面、周遭建築及環境進行熱輻射交換。
+                            </p>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0 0 8px;">
+                                在適當的環境條件下，較高的表面熱輻射發射能力有助於增加表面向較低輻射溫度環境發射熱能的能力。
+                            </p>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0;">
+                                尤其當外牆表面與天空具有良好的輻射交換條件時，熱輻射交換可能成為表面散熱的一部分。
+                            </p>
+                        </div>
+
+                        <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                            <div style="font-size:15px; font-weight:900; color:var(--text-dark); margin-bottom:8px;">
+                                RFX-6500 的設計理念
+                            </div>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0 0 8px;">
+                                我們關注的，不只是如何降低熱能進入建築，也包含建築表面熱能與外部環境交換的可能性。
+                            </p>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.75; margin:0 0 8px;">
+                                RFX-6500 以高發射率材料設計為方向，將熱輻射交換機制納入建築外牆塗裝功能材料的設計與應用評估。
+                            </p>
+                            <p style="font-size:13px; font-weight:800; color:var(--text-dark); line-height:1.75; margin:0;">
+                                讓熱管理多一個思考角度：除了阻隔熱傳入，也讓表面具備向環境交換熱能的材料設計可能性。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 綠色注目重點框 -->
+                    <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-left:4px solid #059669; border-radius:10px; padding:16px 18px;">
+                        <div style="font-size:15px; font-weight:900; color:#065F46; margin-bottom:6px;">
+                            熱輻射的關鍵，不只是發射，而是淨交換。
+                        </div>
+                        <p style="font-size:13.5px; color:#047857; font-weight:600; line-height:1.8; margin:0;">
+                            表面能發射熱輻射，但能否形成有效的向外淨散熱，仍取決於周遭環境與表面條件。RFX-6500 的材料設計方向是以此機制為基礎，進行塗裝系統的整合與驗證。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 第五區｜RFX-6500 與一般隔熱概念有什麼不同？ -->
+                <div class="info-box" style="padding:24px; margin-bottom:20px; background:#FAF8F5;">
+                    <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; color:var(--brand-terracotta); margin-bottom:6px;">
+                        SECTION 05 · DIFFERENT THERMAL MANAGEMENT APPROACHES
+                    </div>
+                    <h3 style="font-size:clamp(19px, 2.5vw, 24px); font-weight:900; color:var(--text-dark); margin:0 0 12px; line-height:1.35;">
+                        第五區｜RFX-6500 與一般隔熱概念有什麼不同？
+                    </h3>
+                    <div style="font-size:16px; font-weight:800; color:var(--text-dark); margin-bottom:12px;">
+                        不同的熱管理思考方向
+                    </div>
+                    <div style="font-size:13.5px; color:var(--text-mid); line-height:1.85;">
+                        <p style="margin:0 0 12px;">
+                            傳統隔熱材料與隔熱塗裝，主要透過降低熱傳導、阻隔熱能傳遞或利用反射降低太陽熱能吸收等方式，減少熱量進入建築，<strong style="color:var(--text-dark); font-weight:900;">目前的反射型隔熱材料只有白色效果最佳，其餘顏色會大幅減少熱反射率</strong>；RFX-6500的方式是透過吸熱、導熱均熱後轉為輻射散熱達熱平衡，將建築物吸收的熱量迅速轉為輻射散熱對外散熱，所以<strong style="color:var(--text-dark); font-weight:900;">色彩並不影響由內向外的輻射散熱發散效果</strong>。
+                        </p>
+                        <p style="margin:0 0 12px;">
+                            RFX-6500 的材料設計則著重於高發射率熱輻射交換特性，從建築表面的熱輻射機制出發，讓熱能以輻射方式向空中輻射散熱，達到房屋快速降溫的目的。
+                        </p>
+                        <p style="margin:0; font-weight:800; color:var(--text-dark);">
+                        兩者並非互相取代，而是不同的熱管理設計方向。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 第六區｜多種材料與不同粒徑，為什麼要組合？ -->
+            <div class="info-box" style="padding:24px; margin-bottom:20px; background:#FAF8F5;">
+                <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; color:var(--brand-terracotta); margin-bottom:6px;">
+                    SECTION 06 · COMPOSITE MATERIALS &amp; PARTICLE SIZE COMBINATION
+                </div>
+                <h3 style="font-size:clamp(19px, 2.5vw, 24px); font-weight:900; color:var(--text-dark); margin:0 0 14px; line-height:1.35;">
+                    第六區｜多種材料與不同粒徑，為什麼要組合？
+                </h3>
+
+                <div style="margin-bottom:16px;">
+                    <div style="font-size:15.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                        不只是單一材料，而是複合材料的設計。
+                    </div>
+                    <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 10px;">
+                        RFX-6500 並不是由單一材料所構成的功能粉體。
+                    </p>
+                    <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0;">
+                        我們透過多種材料特性與不同粒徑的搭配，進行複合粉體設計，讓不同材料在整體組合中，能依設計需求形成相互搭配的材料結構。
+                    </p>
+                </div>
+
+                <div style="margin-bottom:16px;">
+                    <div style="font-size:15.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                        為什麼需要多種材料？
+                    </div>
+                    <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 10px;">
+                        不同材料具有不同的物理特性，包括熱學特性、粒子形態、密度、粒子表面特性及與塗料系統的相容性。
+                    </p>
+                    <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0;">
+                        透過多種材料的組合，可以從不同材料特性出發，進行功能粉體的整體設計，而非僅依賴單一材料。
+                    </p>
+                </div>
+
+                <div style="margin-bottom:16px;">
+                    <div style="font-size:15.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                        為什麼需要不同粒徑？
+                    </div>
+                    <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 10px;">
+                        粉體粒徑會影響材料的排列、填充、分散、表面結構及塗膜形成特性。
+                    </p>
+                    <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 10px;">
+                        不同粒徑的搭配，可作為複合粉體結構設計的方式之一。
+                    </p>
+                    <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0;">
+                        透過粒徑組合與材料搭配，針對粉體在塗料系統中的分散、施工、塗膜結構及功能特性進行整體評估。
+                    </p>
+                </div>
+
+                <div style="margin-bottom:18px;">
+                    <div style="font-size:15.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                        複合材料的價值，在於整體設計。
+                    </div>
+                    <p style="font-size:13.5px; color:var(--text-mid); line-height:1.85; margin:0 0 10px;">
+                        RFX-6500 以多種材料與不同粒徑的組合為材料設計方向，持續關注粉體組成、塗裝系統、施工方式與表面性能之間的關係。
+                    </p>
+                    <p style="font-size:13.5px; font-weight:800; color:var(--text-dark); line-height:1.85; margin:0;">
+                        這不是單一材料的簡單添加，而是針對材料組合與塗裝應用所進行的功能材料設計。
+                    </p>
+                </div>
+
+                <!-- SECTION 06 下方圖片：附圖（RFX6500_34.jpg） -->
+                <div style="border-radius:12px; overflow:hidden; border:1px solid var(--border-subtle); background:#0A1B2E; display:flex; align-items:center; justify-content:center;">
+                    <img src="./RFX6500_34.jpg" alt="多種材料與不同粒徑複合粉體結構示意圖" style="width:100%; max-width:520px; max-height:420px; object-fit:contain; display:block;" onerror="this.style.display='none';">
+                </div>
+            </div>
+
+            <!-- 第七區｜常見問題 -->
+            <div class="info-box" style="padding:24px; margin-bottom:20px; background:#FAF8F5;">
+                <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; color:var(--brand-terracotta); margin-bottom:6px;">
+                    SECTION 07 · FREQUENTLY ASKED QUESTIONS
+                </div>
+                <h3 style="font-size:clamp(19px, 2.5vw, 24px); font-weight:900; color:var(--text-dark); margin:0 0 16px; line-height:1.35;">
+                    常見問題
+                </h3>
+
+                <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px;">
+                    <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                        <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                            Q1：RFX-6500 是一般隔熱粉嗎？
+                        </div>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.8; margin:0;">
+                            RFX-6500 是以高發射率熱輻射交換特性為設計方向的複合功能粉體。其設計重點在於建築表面熱輻射交換機制，而非單純以熱阻或阻隔熱傳導為主要定位。
+                        </p>
+                    </div>
+
+                    <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                        <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                            Q2：熱輻射真的可以讓熱向外散出嗎？
+                        </div>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.8; margin:0;">
+                            可以。物體會持續發射熱輻射，表面與周遭環境也會進行熱輻射交換。在適當的環境條件下，較高的表面發射率有助於提高表面向較低輻射溫度環境發射能量的能力。但實際淨散熱效果仍取決於表面溫度、周遭環境及完整塗裝系統等因素。
+                        </p>
+                    </div>
+
+                    <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                        <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                            Q3：為什麼房屋內部比外界更熱？
+                        </div>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.8; margin:0;">
+                            建築屋頂與外牆在白天吸收日照，熱量會透過建築構造傳遞並累積。混凝土、磚材等材料具有熱容量，可能在白天儲存熱能，並於日照減弱或夜間持續向室內傳遞，使室內溫度下降較慢。
+                        </p>
+                    </div>
+
+                    <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                        <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                            Q4：RFX-6500 與傳統隔熱材料有什麼不同？
+                        </div>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.8; margin:0;">
+                            傳統隔熱材料主要著重降低熱傳導與熱量傳入。RFX-6500 則著重高發射率熱輻射交換的材料設計方向。兩者是不同的熱管理機制，可依建築需求進行整合評估。
+                        </p>
+                    </div>
+
+                    <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                        <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                            Q5：RFX-6500 為什麼使用多種材料與不同粒徑？
+                        </div>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.8; margin:0;">
+                            不同材料與粒徑具有不同物理特性。透過複合材料與粒徑搭配，可依材料設計需求評估粉體結構、分散、塗膜形成及功能特性。RFX-6500 採複合材料設計，而非單一材料的簡單添加。
+                        </p>
+                    </div>
+
+                    <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                        <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                            Q6：可以直接添加到一般外牆漆嗎？
+                        </div>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.8; margin:0;">
+                            需依塗料種類、配方、基材及施工方式進行相容性評估。建議先進行小樣混合、施工及性能測試，再確認適用的塗裝系統。
+                        </p>
+                    </div>
+
+                    <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                        <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                            Q7：添加 RFX-6500 後，室內一定會降溫嗎？
+                        </div>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.8; margin:0;">
+                            建築的熱環境受到日照、建築構造、隔熱性能、通風、窗戶、表面特性與環境條件等多種因素影響。RFX-6500 的設計方向是熱輻射交換功能材料，實際對建築表面及室內熱環境的影響，需要透過適當的完整塗裝系統與控制測試確認。
+                        </p>
+                    </div>
+
+                    <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                        <div style="font-size:14.5px; font-weight:900; color:var(--text-dark); margin-bottom:6px;">
+                            Q8：如何確認 RFX-6500 的效果？
+                        </div>
+                        <p style="font-size:13px; color:var(--text-mid); line-height:1.8; margin:0;">
+                            可依應用需求進行紅外線發射率、塗膜性能及完整塗裝系統熱性能比較測試，並透過控制測試條件，評估材料整合後的實際效果。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 後續擴充預留區：SECTION 08 ~ SECTION 10 -->
+            <!-- SECTION 08 PLACEHOLDER -->
+            <!-- SECTION 09 PLACEHOLDER -->
+            <!-- SECTION 10 PLACEHOLDER -->
+
+            <div style="background:#F3EFE6; border-radius:12px; padding:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                <div>
+                    <div style="font-size:14.5px; font-weight:800;">想進一步了解 RFX-6500 整合與應用評估嗎？</div>
+                    <div style="font-size:12px; color:var(--text-mid);">歡迎與長闊有限公司聯繫，與我們交流材料與塗裝方案。</div>
+                </div>
+                <button type="button" onclick="switchView('contact')" style="background:var(--brand-terracotta); color:#FFF; border:none; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">
+                    前往聯絡資訊 →
+                </button>
+            </div>
+        </div>
+    </section>
+
+        <!-- 6. 常見問題（站內三篇獨立完整圖文解析，無外部即將刪除之連結） -->
+        <section id="view-faq" class="view-section">
+            <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+            <div class="subpage-card">
+                <div class="subpage-header">
+                    <div class="subpage-tag">TECHNICAL KNOWLEDGE &amp; FAQ</div>
+                    <h2 class="subpage-title">常見施工與塗料問題解析</h2>
+                    <p style="font-size:13.5px; color:var(--text-mid); margin-top:6px;">
+                        彙整建築塗裝與藝術塗料施工前最關鍵的三項基面與材料知識，協助您在規劃階段做好完整準備。
+                    </p>
+                </div>
+
+                <div class="three-col-grid" style="margin-bottom:20px;">
+                    <!-- 第一欄：Q1 -->
+                    <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                        <div>
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">Q1 · 基面處理標準</div>
+                            <h3 style="font-size:16px; font-weight:900; margin-bottom:8px;">噴塗前水泥面需要整平嗎？</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">
+                                水泥粉光面常伴隨砂粒、氣孔與波浪起伏，若未依塗料厚薄度先進行修補整平，側光照射下容易放大瑕疵並影響塗層均勻度與附著壽命。
+                            </p>
+                        </div>
+                        <div style="margin-top:14px;">
+                            <button type="button" class="action-btn-dark" onclick="openModal('modal-faq-1')">
+                                查看完整圖文解析
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 第二欄：Q2 -->
+                    <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                        <div>
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">Q2 · 底漆系統選用</div>
+                            <h3 style="font-size:16px; font-weight:900; margin-bottom:8px;">水性漆為什麼需要上油底？</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">
+                                油性封閉底漆分子細小、滲透力強，能深入固結起砂基面、阻隔水泥強鹼與水漬返黃，大幅提升後續水性面漆的密著度與耐久性。
+                            </p>
+                        </div>
+                        <div style="margin-top:14px;">
+                            <button type="button" class="action-btn-dark" onclick="openModal('modal-faq-2')">
+                                查看完整圖文解析
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 第三欄：Q3 -->
+                    <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                        <div>
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">Q3 · 牆面病變防治</div>
+                            <h3 style="font-size:16px; font-weight:900; margin-bottom:8px;">為什麼會產生白華？</h3>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.65;">
+                                當水分滲入水泥或磁磚縫隙溶解出游離氫氧化鈣，隨水氣蒸發至表面與二氧化碳結合，便會析出白色碳酸鈣結晶並導致漆膜起泡剝落。
+                            </p>
+                        </div>
+                        <div style="margin-top:14px;">
+                            <button type="button" class="action-btn-dark" onclick="openModal('modal-faq-3')">
+                                查看完整圖文解析
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background:#F3EFE6; border-radius:12px; padding:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <div style="font-size:14.5px; font-weight:800;">現場牆面有起砂、壁癌或整平評估需求嗎？</div>
+                        <div style="font-size:12px; color:var(--text-mid);">歡迎直接與我們聯繫，由專業工務團隊為您診斷並提供施工建議。</div>
+                    </div>
+                    <button type="button" onclick="switchView('contact')" style="background:var(--brand-terracotta); color:#FFF; border:none; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">
+                        前往聯絡資訊 →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. 聯絡資訊（三欄：公司資訊 / 聯絡人林耀基 / LINE ID: YUOCHI + 圖片連結） -->
+        <section id="view-contact" class="view-section">
+            <button type="button" class="back-btn" onclick="switchView('home')">← 返回首頁</button>
+            <div class="subpage-card">
+                <div class="subpage-header">
+                    <div class="subpage-tag">CONTACT &amp; LOCATION</div>
+                    <h2 class="subpage-title">聯絡資訊與預約諮詢</h2>
+                    <p style="font-size:13.5px; color:var(--text-mid); margin-top:6px;">
+                        歡迎來電或透過 LINE 與我們聯繫，預約樣板參考、現場勘查與工程報價服務。
+                    </p>
+                </div>
+
+                <div class="three-col-grid">
+                    <!-- 第一欄：長闊有限公司 -->
+                    <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+                        <div>
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">COMPANY INFO</div>
+                            <h3 style="font-size:18px; font-weight:900; margin-bottom:10px;">長闊有限公司</h3>
+                            <p style="font-size:13.5px; color:var(--text-dark); font-weight:600; line-height:1.7; margin:0 0 10px;">
+                                公司地址：242新北市新莊區福營路125巷39號
+                            </p>
+                            <p style="font-size:13px; color:var(--text-mid); line-height:1.7; margin:0;">
+                                營業時間：<br>
+                                周一~周五：09:00~16:00<br>
+                                周六、周日、國定假日：休息
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 第二欄：聯絡人 林耀基 -->
+                    <div class="info-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+                        <div>
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">DIRECT CONTACT</div>
+                            <h3 style="font-size:18px; font-weight:900; margin-bottom:10px;">聯絡人 林耀基</h3>
+                            <p style="font-size:14px; color:var(--text-dark); font-weight:700; line-height:1.7; margin:0 0 12px;">
+                                電話：<a href="tel:0913660099" style="color:var(--brand-terracotta); text-decoration:underline;">0913-660099</a>
+                            </p>
+                            <p style="font-size:12.5px; color:var(--text-mid); line-height:1.65; margin:0;">
+                                歡迎於營業時間來電洽詢藝術塗料選型、立體塗料工法與現場勘查報價。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 第三欄：LINE ID: YUOCHI -->
+                    <div class="info-box" style="display:flex; flex-direction:column; align-items:center; text-align:center; justify-content:space-between;">
+                        <div style="width:100%;">
+                            <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">LINE OFFICIAL / DIRECT</div>
+                            <h3 style="font-size:18px; font-weight:900; margin-bottom:10px;">LINE ID: YUOCHI</h3>
+                        </div>
+                        <a href="https://line.me/ti/p/_m-F3M3xsr" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#FFFFFF; padding:10px; border-radius:14px; border:1px solid var(--border-subtle); box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+                            <img src="./30932.jpg" alt="LINE ID: YUOCHI QR Code" style="width:156px; height:156px; object-fit:contain; display:block; border-radius:8px;" onerror="this.onerror=null; this.src='https://placehold.co/156x156/FAF8F5/1A1918?text=LINE+YUOCHI';">
+                        </a>
+                        <div style="font-size:12px; color:var(--text-mid); margin-top:8px;">
+                            點擊圖片或掃描 QR Code 加入好友
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 彈窗 1：司曼特案例參考（三欄連結） -->
+    <div id="modal-simante" class="modal-backdrop" onclick="if(event.target===this) closeModal();">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">SIMANTE CASE STUDIES</div>
+                    <h3 style="font-size:18px; font-weight:900; margin:2px 0 0;">司曼特案例參考</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal()" aria-label="關閉">✕</button>
+            </div>
+            <div class="three-col-grid">
+                <a href="https://www.facebook.com/share/p/1A1nzsqUjQ/" target="_blank" rel="noopener noreferrer" class="info-box" style="text-decoration:none; color:var(--text-dark); display:flex; flex-direction:column; justify-content:space-between; min-height:110px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">CASE 01</div>
+                        <div style="font-size:16px; font-weight:900;">民宅 SCT309 ↗</div>
+                    </div>
+                    <div style="font-size:12px; color:var(--text-mid); margin-top:8px;">點擊前往 Facebook 查看實作紀錄</div>
+                </a>
+                <a href="https://www.facebook.com/share/p/1CLtnNi84q/" target="_blank" rel="noopener noreferrer" class="info-box" style="text-decoration:none; color:var(--text-dark); display:flex; flex-direction:column; justify-content:space-between; min-height:110px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">CASE 02</div>
+                        <div style="font-size:16px; font-weight:900;">東湖教會 SCT408 ↗</div>
+                    </div>
+                    <div style="font-size:12px; color:var(--text-mid); margin-top:8px;">點擊前往 Facebook 查看實作紀錄</div>
+                </a>
+                <a href="https://www.facebook.com/share/p/1E4zx4dwaH/" target="_blank" rel="noopener noreferrer" class="info-box" style="text-decoration:none; color:var(--text-dark); display:flex; flex-direction:column; justify-content:space-between; min-height:110px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta); margin-bottom:4px;">CASE 03</div>
+                        <div style="font-size:16px; font-weight:900;">民宅 SCT411 ↗</div>
+                    </div>
+                    <div style="font-size:12px; color:var(--text-mid); margin-top:8px;">點擊前往 Facebook 查看實作紀錄</div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 彈窗 2：立體/外牆 塗料系列導覽（含桑德岩、天然仿石、多彩花崗、後製清水模、浮雕紋理、環保石皮） -->
+    <div id="modal-3d-series" class="modal-backdrop" onclick="if(event.target===this) closeModal();">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">3D TEXTURE &amp; EXTERIOR COATINGS</div>
+                    <h3 style="font-size:18px; font-weight:900; margin:2px 0 0;">立體/外牆 塗料系列專頁</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal()" aria-label="關閉">✕</button>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;">
+                <a href="#sandstone" onclick="event.preventDefault(); closeModal(); switchView('sandstone');" style="border-radius:12px; padding:12px; text-decoration:none; border:1px solid #C8BFA8; background:#F5F2EB; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div class="series-photo-frame banner-art">
+                        <span class="series-photo-chip">01 砂岩肌理</span>
+                        <img src="./sand.jpg" alt="01 砂岩肌理 - 桑德岩 / 陶砂骨" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08); display:block;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#1A1918;">桑德岩 / 陶砂骨 ↗</div>
+                        <div style="font-size:11.5px; color:#57534E;">細砂・中砂・粗砂礦物砂岩肌理</div>
+                    </div>
+                </a>
+                <a href="#natural-stone" onclick="event.preventDefault(); closeModal(); switchView('natural-stone');" style="border-radius:12px; padding:12px; text-decoration:none; border:1px solid #C8BFA8; background:#FAF8F5; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div class="series-photo-frame banner-exterior">
+                        <span class="series-photo-chip">02 天然石感</span>
+                        <img src="./stone.jpg" alt="02 天然石感 - 天然仿石" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08); display:block;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#1A1918;">天然仿石 ↗</div>
+                        <div style="font-size:11.5px; color:#57534E;">仿真天然石材紋理與層次</div>
+                    </div>
+                </a>
+                <a href="#granite-paint" onclick="event.preventDefault(); closeModal(); switchView('granite-paint');" style="border-radius:12px; padding:12px; text-decoration:none; border:1px solid #C8BFA8; background:#FAF8F5; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div class="series-photo-frame banner-contact">
+                        <span class="series-photo-chip">03 花崗礦點</span>
+                        <img src="./Multicolor Granite.jpg" alt="03 花崗礦點 - 多彩花崗" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08); display:block;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#1A1918;">多彩花崗 ↗</div>
+                        <div style="font-size:11.5px; color:#57534E;">多元礦點色澤與立體石感</div>
+                    </div>
+                </a>
+                <a href="#concrete" onclick="event.preventDefault(); closeModal(); switchView('concrete');" style="border-radius:12px; padding:12px; text-decoration:none; border:1px solid #C8BFA8; background:#F5F2EB; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div class="series-photo-frame banner-faq">
+                        <span class="series-photo-chip">04 建築灰階</span>
+                        <img src="./siment.jpg" alt="04 建築灰階 - 後製清水模" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#1A1918;">後製清水模 ↗</div>
+                        <div style="font-size:11.5px; color:#57534E;">灰階水痕渲染與模板分割工藝</div>
+                    </div>
+                </a>
+                <a href="#relief" onclick="event.preventDefault(); closeModal(); switchView('relief');" style="border-radius:12px; padding:12px; text-decoration:none; border:1px solid #C8BFA8; background:#F5F2EB; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div class="series-photo-frame banner-insulation">
+                        <span class="series-photo-chip">05 浮雕雕塑</span>
+                        <img src="./Li01.jpg" alt="05 浮雕雕塑 - 浮雕紋理" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08); display:block;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#1A1918;">浮雕紋理 ↗</div>
+                        <div style="font-size:11.5px; color:#57534E;">手工批抹起伏與訂製雕塑質感</div>
+                    </div>
+                </a>
+                <a href="#stone-veneer" onclick="event.preventDefault(); closeModal(); switchView('stone-veneer');" style="border-radius:12px; padding:12px; text-decoration:none; border:1px solid #C8BFA8; background:#F5F2EB; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div class="series-photo-frame banner-fb">
+                        <span class="series-photo-chip card-visual-chip--light">06 輕薄石皮</span>
+                        <img src="./PU stone.jpg" alt="06 輕薄石皮 - 環保石皮" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08); display:block;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#1A1918;">環保石皮 ↗</div>
+                        <div style="font-size:11.5px; color:#57534E;">輕薄可彎曲天然石材薄片系統</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 彈窗 2-B：隔熱塗料系列專頁選項（相同欄寬與欄高，僅含「RFX-6500輻射散熱材料」與「環保石皮」兩項） -->
+    <div id="modal-insulation-series" class="modal-backdrop" onclick="if(event.target===this) closeModal();">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">THERMAL &amp; INSULATION COATINGS</div>
+                    <h3 style="font-size:18px; font-weight:900; margin:2px 0 0;">隔熱塗料系列專頁</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal()" aria-label="關閉">✕</button>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;">
+                <a href="#rfx6500" onclick="event.preventDefault(); closeModal(); switchView('rfx6500');" style="border-radius:12px; padding:12px; text-decoration:none; border:1px solid #C8BFA8; background:#F5F2EB; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div class="series-photo-frame banner-insulation">
+                        <span class="series-photo-chip">01 輻射散熱</span>
+                        <span style="font-size:40px; font-weight:900; color:#1A1918; letter-spacing:0.06em; line-height:1; z-index:1;">RFX-6500</span>
+                    </div>
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#1A1918;">RFX-6500輻射散熱材料 ↗</div>
+                        <div style="font-size:11.5px; color:#57534E;">建築外牆輻射散熱功能材料說明</div>
+                    </div>
+                </a>
+                <a href="#stone-veneer" onclick="event.preventDefault(); closeModal(); switchView('stone-veneer');" style="border-radius:12px; padding:12px; text-decoration:none; border:1px solid #C8BFA8; background:#F5F2EB; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div class="series-photo-frame banner-fb">
+                        <span class="series-photo-chip card-visual-chip--light">02 輕薄石皮</span>
+                        <img src="./PU stone.jpg" alt="02 輕薄石皮 - 環保石皮" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08); display:block;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#1A1918;">環保石皮 ↗</div>
+                        <div style="font-size:11.5px; color:#57534E;">輕薄可彎曲天然石材薄片系統</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 彈窗 2-B：隔熱塗料系列專頁選項（相同欄寬與欄高，僅含「RFX-6500輻射散熱材料」與「環保石皮」兩項） -->
+    <div id="modal-insulation-series" class="modal-backdrop" onclick="if(event.target===this) closeModal();">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">THERMAL &amp; INSULATION COATINGS</div>
+                    <h3 style="font-size:18px; font-weight:900; margin:2px 0 0;">隔熱塗料系列專頁</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal()" aria-label="關閉">✕</button>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;">
+                <a href="#rfx6500" onclick="event.preventDefault(); closeModal(); switchView('rfx6500');" style="border-radius:12px; padding:12px; text-decoration:none; border:1px solid #C8BFA8; background:#F5F2EB; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div class="series-photo-frame banner-insulation">
+                        <span class="series-photo-chip">01 輻射散熱</span>
+                        <span style="font-size:40px; font-weight:900; color:#1A1918; letter-spacing:0.06em; line-height:1; z-index:1;">RFX-6500</span>
+                    </div>
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#1A1918;">RFX-6500輻射散熱材料 ↗</div>
+                        <div style="font-size:11.5px; color:#57534E;">建築外牆輻射散熱功能材料說明</div>
+                    </div>
+                </a>
+                <a href="#stone-veneer" onclick="event.preventDefault(); closeModal(); switchView('stone-veneer');" style="border-radius:12px; padding:12px; text-decoration:none; border:1px solid #C8BFA8; background:#F5F2EB; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div class="series-photo-frame banner-fb">
+                        <span class="series-photo-chip card-visual-chip--light">02 輕薄石皮</span>
+                        <img src="./PU stone_3.jpg" alt="02 輕薄石皮 - 環保石皮" style="width:100%; height:100%; object-fit:cover; transform:scale(1.08); display:block;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#1A1918;">環保石皮 ↗</div>
+                        <div style="font-size:11.5px; color:#57534E;">輕薄可彎曲天然石材薄片系統</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 彈窗 3：FAQ 1 完整解析 -->
+    <div id="modal-faq-1" class="modal-backdrop" onclick="if(event.target===this) closeModal();">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">TECHNICAL FAQ · 01</div>
+                    <h3 style="font-size:18px; font-weight:900; margin:2px 0 0;">噴塗前水泥面需要整平嗎？</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal()" aria-label="關閉">✕</button>
+            </div>
+            <div style="font-size:13.5px; color:var(--text-mid); line-height:1.8;">
+                <p style="margin-top:0;"><strong>一、為什麼泥作粉光後不能直接噴塗？</strong><br>
+                泥作水泥粉光牆面在乾燥收縮後，表面常存在細微砂粒、針孔氣泡、鏝刀痕跡與局部波浪起伏。若未經整平直接噴塗面漆，當陽光斜射或室內洗牆燈開啟時，光影會將原本微小的凹凸放大數倍，同時也會造成塗料吸收不均、色澤深淺不一。</p>
+                <p><strong>二、不同塗料系統的整平標準差異</strong><br>
+                1. <strong>薄塗型塗料（乳膠漆、司曼特、後製清水模）</strong>：成膜厚度薄，對基面平整度要求最高，必須經過「全面批土＋砂磨整平＋封閉底漆」才能展現細膩質感。<br>
+                2. <strong>厚質立體塗料（桑德岩、天然仿石、多彩花崗）</strong>：雖具備較佳遮蓋力，但明顯的裂縫、蜂窩孔洞與高低落差仍須事先修補批平，避免日後龜裂或浪費主材用量。</p>
+                <p style="margin-bottom:0;"><strong>三、標準四步驟基面整平流程</strong><br>
+                ① <strong>清潔修補</strong>：剔除鬆動水泥粒與雜質，填補裂縫與孔洞。<br>
+                ② <strong>批土整平</strong>：依室內外環境選用專用耐水批土或彈性整平材施作 1–2 道。<br>
+                ③ <strong>砂磨除塵</strong>：以砂紙機細磨至順平並徹底清除表面粉塵。<br>
+                ④ <strong>封閉打底</strong>：塗佈抗鹼封閉底漆強化基面密著度，即可進入噴塗或批抹面材工序。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 彈窗 4：FAQ 2 完整解析 -->
+    <div id="modal-faq-2" class="modal-backdrop" onclick="if(event.target===this) closeModal();">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">TECHNICAL FAQ · 02</div>
+                    <h3 style="font-size:18px; font-weight:900; margin:2px 0 0;">水性漆為什麼需要上油底？</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal()" aria-label="關閉">✕</button>
+            </div>
+            <div style="font-size:13.5px; color:var(--text-mid); line-height:1.8;">
+                <p style="margin-top:0;"><strong>一、油性封閉底漆的三大核心作用</strong><br>
+                1. <strong>深度滲透固砂</strong>：油性底漆樹脂粒徑小、滲透力優異，能深入粉化或起砂的水泥毛細孔中，將鬆散顆粒膠結成堅固的底層。<br>
+                2. <strong>抗鹼防吐白隔離</strong>：新建水泥牆或潮濕修補面含有大量鹼性物質，油性底漆能形成緊密隔離膜，防止鹼性與水溶性鹽類滲出破壞水性面漆。<br>
+                3. <strong>提升層間密著度</strong>：作為底材與面漆之間的橋樑，大幅降低日後因溫濕度變化導致的起泡、脫皮與整片剝落風險。</p>
+                <p><strong>二、哪些牆面情況強烈建議先上油底？</strong><br>
+                • 老屋翻新、舊漆膜表面略微粉化或曾經受潮修補的牆面。<br>
+                • 矽酸鈣板接縫批土處、木作夾板（需阻隔單寧酸與木質油脂吐黃）。<br>
+                • 外牆重新塗裝或高濕度區域（浴室外牆、廚房、地下室）。</p>
+                <p style="margin-bottom:0;"><strong>三、施工注意事項</strong><br>
+                施作油性底漆時需保持現場通風良好，並確認牆面含水率在標準範圍內；待油底完全乾燥成膜後（依氣候約 4–8 小時），再塗佈水性中塗或面漆，即可兼顧環保低味與超強附著壽命。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 彈窗 5：FAQ 3 完整解析 -->
+    <div id="modal-faq-3" class="modal-backdrop" onclick="if(event.target===this) closeModal();">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <div style="font-size:11px; font-weight:800; color:var(--brand-terracotta);">TECHNICAL FAQ · 03</div>
+                    <h3 style="font-size:18px; font-weight:900; margin:2px 0 0;">為什麼會產生白華？</h3>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal()" aria-label="關閉">✕</button>
+            </div>
+            <div style="font-size:13.5px; color:var(--text-mid); line-height:1.8;">
+                <p style="margin-top:0;"><strong>一、白華（吐白／壁癌）的成因</strong><br>
+                水泥砂漿與混凝土在硬化的過程中會產生游離石灰「氫氧化鈣」。當外牆裂縫、窗框滲水或浴室背牆水氣進入結構內部時，水分會溶解這些鹼性鈣離子，並隨著毛細孔向牆體表面蒸發；當氫氧化鈣接觸空氣中的二氧化碳時，便會產生化學反應生成白色的「碳酸鈣結晶」，堆積在漆膜或磁磚縫隙表面，這就是俗稱的白華。</p>
+                <p><strong>二、常見高風險位置</strong><br>
+                • 迎風面外牆裂縫、窗框四周填縫老化處與女兒牆頂端。<br>
+                • 浴室淋浴區背牆、花台防水層失效處與一樓地面返潮牆腳。</p>
+                <p style="margin-bottom:0;"><strong>三、根治白華的四道標準修復工序</strong><br>
+                ① <strong>斷水除源</strong>：先找出外部滲水點或管線漏水並完成防水修繕，阻斷水分來源。<br>
+                ② <strong>刮除結晶</strong>：將起泡漆膜與白色結晶徹底刮除並以鋼刷清理乾淨，待牆體完全乾燥。<br>
+                ③ <strong>抗鹼封閉</strong>：塗佈滲透型抗鹼封閉底漆，抑制殘留鹼性成分再度析出。<br>
+                ④ <strong>耐候面塗</strong>：重新批平並施作高耐候透氣防水面漆，恢復牆面美觀與保護力。</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-bar">
+        © 長闊有限公司 CHANG KUO CO., LTD. · 專業建築塗料與空間質感工藝
+    </footer>
+
+    <script>
+        /**
+         * 視圖切換主函式：控制首頁、主分類頁與立體塗料各子頁顯示
+         */
+        function switchView(target) {
+            // 隱藏所有主視圖與子頁面
+            document.querySelectorAll('.view-section').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.subpage-container').forEach(function (el) {
+                el.classList.remove('active');
+            });
+
+            // 更新頂部導覽列 active 狀態
+            document.querySelectorAll('.nav-pill').forEach(function (btn) {
+                btn.classList.remove('active');
+            });
+
+            var navKey = target;
+            var subViews = ['sandstone', 'natural-stone', 'granite-paint', 'relief', 'concrete', 'stone-veneer'];
+            if (subViews.indexOf(target) !== -1) {
+                navKey = 'art';
+            } else if (target === 'rfx6500') {
+                navKey = 'insulation';
+            }
+
+            var activeNav = document.querySelector('.nav-pill[data-nav="' + navKey + '"]');
+            if (activeNav) {
+                activeNav.classList.add('active');
+            }
+
+            // 顯示目標區塊
+            var targetEl = document.getElementById('view-' + target);
+            if (targetEl) {
+                targetEl.classList.add('active');
+            } else {
+                var homeEl = document.getElementById('view-home');
+                if (homeEl) homeEl.classList.add('active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * 開啟指定彈窗
+         */
+        function openModal(modalId) {
+            closeModal();
+            var modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('open');
+            }
+        }
+
+        /**
+         * 關閉所有彈窗
+         */
+        function closeModal() {
+            document.querySelectorAll('.modal-backdrop').forEach(function (m) {
+                m.classList.remove('open');
+            });
+        }
+
+        // 按下 ESC 鍵關閉彈窗
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
