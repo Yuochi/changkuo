@@ -575,8 +575,8 @@
         <nav class="nav-pills" aria-label="主導覽選單">
             <button type="button" class="nav-pill active" data-nav="home" onclick="switchView('home')">首頁總覽</button>
             <button type="button" class="nav-pill" data-nav="art" onclick="switchView('art')">室內藝術</button>
-            <button type="button" class="nav-pill" data-nav="exterior" onclick="switchView('exterior')">外牆塗料</button>
-            <button type="button" class="nav-pill" data-nav="insulation" onclick="switchView('insulation')">隔熱塗料</button>
+            <button type="button" class="nav-pill" data-nav="exterior" onclick="openModal('modal-3d-series')">外牆塗料</button>
+            <button type="button" class="nav-pill" data-nav="insulation" onclick="openModal('modal-insulation-series')">隔熱塗料</button>
             <button type="button" class="nav-pill" data-nav="faq" onclick="switchView('faq')">常見問題</button>
             <button type="button" class="nav-pill" data-nav="contact" onclick="switchView('contact')">聯絡資訊</button>
         </nav>
@@ -2227,20 +2227,22 @@
                 <p style="margin-bottom:18px;"><strong>三、常見安裝位置與外牆拉皮建議</strong><br>
                 滴水條特別建議安裝於<strong>窗框下緣（窗台底部）、女兒牆頂部內外緣、陽台與露台挑簷底部、遮陽板及建築立面水平造型線板下緣</strong>。在外牆拉皮翻新工程中同步配置滴水條，僅佔整體工程極小預算，卻能為外牆帶來長達十年以上的清爽防污保護。</p>
 
-                <!-- FAQ 04 底部並列示意圖：drip-edges02.jpg 與 drip-edges03.jpg -->
+                <!-- FAQ 04 底部並列示意圖：drip-edges02.jpg 與 drip-edges03.jpg（點擊可於浮動視窗檢視原始比例完整原圖） -->
                 <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; padding-top:14px; border-top:1px solid var(--border-subtle);">
-                    <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:10px;">
-                        <div style="border-radius:8px; overflow:hidden; background:#FFFFFF; margin-bottom:8px;">
+                    <div onclick="openImageLightbox('./drip-edges02.jpg', '建築挑簷與水平立面防黑水痕設計')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageLightbox('./drip-edges02.jpg','建築挑簷與水平立面防黑水痕設計');}" style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:10px; cursor:zoom-in;">
+                        <div style="position:relative; border-radius:8px; overflow:hidden; background:#FFFFFF; margin-bottom:8px;">
                             <img src="./drip-edges02.jpg" alt="建築立面挑簷與水平結構滴水斷水設計實景" style="width:100%; height:200px; object-fit:cover; display:block;" onerror="this.style.display='none';">
+                            <span style="position:absolute; right:6px; bottom:6px; background:rgba(26,25,24,0.78); color:#FAF8F5; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px;">點擊看原圖</span>
                         </div>
                         <div style="font-size:12px; font-weight:700; color:var(--text-dark); text-align:center;">
                             建築挑簷與水平立面防黑水痕設計
                         </div>
                     </div>
 
-                    <div style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:10px;">
-                        <div style="border-radius:8px; overflow:hidden; background:#FFFFFF; margin-bottom:8px;">
+                    <div onclick="openImageLightbox('./drip-edges03.jpg', '窗台下緣與女兒牆頂部滴水條施工細節')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageLightbox('./drip-edges03.jpg','窗台下緣與女兒牆頂部滴水條施工細節');}" style="background:#F5F2EB; border:1px solid var(--border-subtle); border-radius:12px; padding:10px; cursor:zoom-in;">
+                        <div style="position:relative; border-radius:8px; overflow:hidden; background:#FFFFFF; margin-bottom:8px;">
                             <img src="./drip-edges03.jpg" alt="窗台下緣與女兒牆頂部滴水條安裝細節" style="width:100%; height:200px; object-fit:cover; display:block;" onerror="this.style.display='none';">
+                            <span style="position:absolute; right:6px; bottom:6px; background:rgba(26,25,24,0.78); color:#FAF8F5; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px;">點擊看原圖</span>
                         </div>
                         <div style="font-size:12px; font-weight:700; color:var(--text-dark); text-align:center;">
                             窗台下緣與女兒牆頂部滴水條施工細節
@@ -2248,6 +2250,15 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- 圖片原始長寬比例浮動檢視視窗（Lightbox） -->
+    <div id="image-lightbox" onclick="if(event.target===this) closeImageLightbox();" style="position:fixed; inset:0; background:rgba(15,15,14,0.85); backdrop-filter:blur(4px); z-index:90; display:none; align-items:center; justify-content:center; padding:16px;">
+        <div style="position:relative; max-width:96vw; max-height:92vh; background:#FAF8F5; border:1px solid var(--border-subtle); border-radius:14px; padding:12px; display:flex; flex-direction:column; align-items:center; box-shadow:0 20px 50px rgba(0,0,0,0.45);">
+            <button type="button" onclick="closeImageLightbox()" aria-label="關閉圖片預覽" style="position:absolute; top:-12px; right:-12px; width:34px; height:34px; border-radius:999px; border:none; background:#1A1918; color:#FAF8F5; font-size:15px; font-weight:800; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.3);">✕</button>
+            <img id="image-lightbox-img" src="" alt="" style="max-width:90vw; max-height:78vh; width:auto; height:auto; object-fit:contain; border-radius:8px; display:block;">
+            <div id="image-lightbox-caption" style="margin-top:10px; font-size:13px; font-weight:700; color:var(--text-dark); text-align:center;"></div>
         </div>
     </div>
 
@@ -2315,8 +2326,43 @@
             });
         }
 
+        /**
+         * 開啟原始長寬比例圖片浮動視窗
+         */
+        function openImageLightbox(src, caption) {
+            var box = document.getElementById('image-lightbox');
+            var img = document.getElementById('image-lightbox-img');
+            var cap = document.getElementById('image-lightbox-caption');
+            if (!box || !img) return;
+            img.src = src;
+            img.alt = caption || '';
+            if (cap) {
+                cap.textContent = caption || '';
+            }
+            box.style.display = 'flex';
+        }
+
+        /**
+         * 關閉原始長寬比例圖片浮動視窗
+         */
+        function closeImageLightbox() {
+            var box = document.getElementById('image-lightbox');
+            var img = document.getElementById('image-lightbox-img');
+            if (box) {
+                box.style.display = 'none';
+            }
+            if (img) {
+                img.src = '';
+            }
+        }
+
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
+                var lb = document.getElementById('image-lightbox');
+                if (lb && lb.style.display === 'flex') {
+                    closeImageLightbox();
+                    return;
+                }
                 closeModal();
             }
         });
